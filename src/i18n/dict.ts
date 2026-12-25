@@ -52,6 +52,11 @@ const id = {
       description:
         "Ruang lingkup, perangkat, tahapan pengerjaan, sitasi, dan informasi kontak proyek tugas akhir RoadLens.",
     },
+    laporan: {
+      title: "Daftar laporan kerusakan — RoadLens",
+      description:
+        "Pantau, filter, perbarui status, dan kirim draf laporan kerusakan jalan yang tersimpan dari detektor RoadLens.",
+    },
   },
 
   nav: {
@@ -60,6 +65,7 @@ const id = {
     dataset: "Dataset",
     results: "Hasil",
     about: "Tentang",
+    reports: "Laporan",
     cta: "Coba detektor",
     mainLabel: "Navigasi utama",
     skip: "Langsung ke isi",
@@ -333,6 +339,62 @@ const id = {
     citeTitle: "Sitasi",
     citeBody: "RoadLens: Segmentasi Kerusakan Jalan pada Kondisi Cuaca Cerah. Tugas akhir, 2026.",
   },
+
+  report: {
+    cameraBtn: "Ambil foto kamera",
+    exifFound: "Lokasi GPS terbaca dari foto",
+    formTitle: "Laporkan kerusakan ini",
+    formLead:
+      "Simpan hasil analisis beserta lokasi jalan sebagai tiket laporan, lalu kirim drafnya ke pengelola jalan (Dinas PUPR / Bina Marga).",
+    addressLabel: "Alamat atau patokan jalan",
+    addressPlaceholder: "Mis. Jl. Diponegoro depan gedung utama, Bandung",
+    latLabel: "Lintang (lat)",
+    lngLabel: "Bujur (lng)",
+    gpsBtn: "Ambil lokasi saya",
+    gpsLoading: "Mencari GPS...",
+    gpsOk: "Lokasi GPS berhasil diambil.",
+    gpsDenied: "Izin lokasi ditolak atau tidak tersedia. Isi alamat manual.",
+    nameLabel: "Nama pelapor (opsional)",
+    contactLabel: "Kontak / surel / telepon (opsional)",
+    notesLabel: "Catatan lapangan (opsional)",
+    notesPlaceholder: "Mis. lubang cukup dalam di lajur kiri, membahayakan pengendara motor.",
+    submitBtn: "Simpan & buat tiket laporan",
+    submitting: "Menyimpan...",
+    errLocation: "Isi minimal alamat/patokan jalan atau koordinat GPS.",
+    errCoord: "Koordinat GPS tidak valid (lintang −90..90, bujur −180..180).",
+    errSave: "Laporan gagal disimpan ke server. Anda tetap bisa menyalin atau mengirim draf di bawah.",
+    successTitle: "Tiket laporan dibuat",
+    viewAll: "Lihat daftar laporan",
+    emailDraft: "Kirim lewat surel",
+    waDraft: "Kirim lewat WhatsApp",
+    copyDraft: "Salin draf",
+    copied: "Tersalin",
+    sourceSampleWarn: "Analisis ini masih berlabel CONTOH (belum inferensi model); label tersebut ikut tercatat di tiket.",
+    pageTitle: "Laporan kerusakan jalan",
+    pageLede:
+      "Semua tiket laporan yang dikirim dari ruang kerja detektor. Status dapat diperbarui dari Baru sampai Selesai, dan draf laporan bisa langsung dikirim ke pengelola jalan.",
+    newBtn: "Buat laporan dari detektor",
+    filterAll: "Semua",
+    statTotal: "Total tiket",
+    statNew: "Baru",
+    statProgress: "Dikerjakan",
+    statDone: "Selesai",
+    emptyTitle: "Belum ada laporan masuk",
+    emptyBody:
+      "Buka detektor, analisis satu foto jalan (sampel atau unggahan), lalu tekan “Simpan & buat tiket laporan”.",
+    statusLabel: "Status",
+    openOsm: "OpenStreetMap",
+    openGmaps: "Google Maps",
+    deleteBtn: "Hapus",
+    deleteConfirm: "Hapus tiket laporan ini secara permanen?",
+    storageNote:
+      "Penyimpanan lokal: tiket disimpan di berkas data/reports.json di server ini (tanpa database eksternal) agar siap demo luring saat EXPO. Untuk deploy cloud multi-pengguna, ganti src/lib/reports.ts ke Supabase/Postgres.",
+    loadError: "Gagal memuat daftar laporan dari server.",
+    updateError: "Gagal memperbarui status laporan.",
+    sourceLabel: "Sumber",
+    reporterLabel: "Pelapor",
+    createdLabel: "Dibuat",
+  },
 };
 
 export type Dict = typeof id;
@@ -390,6 +452,11 @@ export const en: Dict = {
       description:
         "Scope, stack, project timeline, citation, and contact information for the RoadLens capstone project.",
     },
+    laporan: {
+      title: "Damage reports — RoadLens",
+      description:
+        "Track, filter, update status, and send road damage report drafts saved from the RoadLens detector.",
+    },
   },
 
   nav: {
@@ -398,6 +465,7 @@ export const en: Dict = {
     dataset: "Dataset",
     results: "Results",
     about: "About",
+    reports: "Reports",
     cta: "Try the detector",
     mainLabel: "Main navigation",
     skip: "Skip to content",
@@ -669,6 +737,62 @@ export const en: Dict = {
     contactAction: "Send an email",
     citeTitle: "Cite this",
     citeBody: "RoadLens: Road Damage Segmentation in Clear Weather. Capstone project, 2026.",
+  },
+
+  report: {
+    cameraBtn: "Take a photo",
+    exifFound: "GPS location read from photo",
+    formTitle: "Report this damage",
+    formLead:
+      "Save this detection result with the road location as a report ticket, then forward a formatted draft to the road authority.",
+    addressLabel: "Road address or landmark",
+    addressPlaceholder: "E.g. Main Street near the north gate",
+    latLabel: "Latitude",
+    lngLabel: "Longitude",
+    gpsBtn: "Use my location",
+    gpsLoading: "Reading GPS...",
+    gpsOk: "GPS coordinates captured.",
+    gpsDenied: "Location permission denied or unavailable. Enter the address manually.",
+    nameLabel: "Reporter name (optional)",
+    contactLabel: "Contact / email / phone (optional)",
+    notesLabel: "Field notes (optional)",
+    notesPlaceholder: "E.g. deep pothole in the left lane, risky for motorcyclists.",
+    submitBtn: "Save & create report ticket",
+    submitting: "Saving...",
+    errLocation: "Enter at least a road address/landmark or GPS coordinates.",
+    errCoord: "Invalid GPS coordinates (lat −90..90, lng −180..180).",
+    errSave: "Could not save the report on the server. You can still copy or send the draft below.",
+    successTitle: "Report ticket created",
+    viewAll: "View all reports",
+    emailDraft: "Send by email",
+    waDraft: "Send via WhatsApp",
+    copyDraft: "Copy draft",
+    copied: "Copied",
+    sourceSampleWarn: "This analysis is still labelled SAMPLE (not live inference); that label is recorded on the ticket.",
+    pageTitle: "Road damage reports",
+    pageLede:
+      "All report tickets submitted from the detector workspace. Update statuses from New through Resolved and send formatted drafts to road authorities.",
+    newBtn: "Create report from detector",
+    filterAll: "All",
+    statTotal: "Total tickets",
+    statNew: "New",
+    statProgress: "In progress",
+    statDone: "Resolved",
+    emptyTitle: "No reports submitted yet",
+    emptyBody:
+      "Open the detector, analyse a road photo (sample or upload), then submit the report form below the result.",
+    statusLabel: "Status",
+    openOsm: "OpenStreetMap",
+    openGmaps: "Google Maps",
+    deleteBtn: "Delete",
+    deleteConfirm: "Permanently delete this report ticket?",
+    storageNote:
+      "Local storage: tickets are saved in data/reports.json on this server (zero external database) for reliable offline EXPO demos. For multi-user cloud hosting, swap src/lib/reports.ts to Supabase/Postgres.",
+    loadError: "Could not load reports from the server.",
+    updateError: "Could not update the report status.",
+    sourceLabel: "Source",
+    reporterLabel: "Reporter",
+    createdLabel: "Created",
   },
 };
 

@@ -44,7 +44,7 @@ export default async function DemoPage({
           </div>
           <div style={{ paddingBottom: "clamp(64px, 8vw, 120px)" }}>
             {/* IS_LIVE dihitung di server: MODEL_ENDPOINT tanpa awalan NEXT_PUBLIC_ tidak ada di bundel klien. */}
-            <Workspace locale={locale} t={d.demo} extra={d.workspace} live={IS_LIVE} />
+            <Workspace locale={locale} t={d.demo} extra={d.workspace} reportDict={d.report} live={IS_LIVE} />
           </div>
         </div>
       </main>

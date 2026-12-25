@@ -3,7 +3,9 @@
 Situs web dwibahasa (Indonesia / English) untuk tugas akhir Pengolahan Citra Digital: **deteksi dan segmentasi kerusakan jalan dari foto kondisi cuaca cerah** dengan YOLO-Seg. Situs ini dipamerkan di EXPO dan terdiri dari tiga bagian:
 
 - **Halaman utama** (`/{id|en}`) — penjelasan singkat konsep, contoh interaktif, empat langkah kerja, ringkasan angka, dan ajakan mencoba.
-- **Ruang kerja detektor** (`/{id|en}/demo`) — unggah atau pilih foto contoh, lihat mask, kelas, kotak, kekuatan model, perbandingan model dasar vs modifikasi, simpan laporan ke riwayat (tersimpan di peramban), unduh PNG/JSON, cetak laporan.
+- **Ruang kerja detektor** (`/{id|en}/demo`) — unggah/ambil foto kamera, baca lokasi GPS (EXIF/browser), lihat mask, kelas, kotak, kekuatan model, perbandingan model dasar vs modifikasi, simpan laporan ke riwayat (`localStorage`), kirim tiket laporan ke `/{id|en}/laporan`, unduh PNG/JSON, cetak laporan 1 halaman A4.
+- **Daftar laporan** (`/{id|en}/laporan`) — tiket laporan tersimpan lokal di `data/reports.json` (`GET/POST /api/reports`, `GET/PATCH/DELETE /api/reports/[id]`), filter & ubah status (`Baru → Diverifikasi → Dikerjakan → Selesai`), tautan peta OpenStreetMap/Google Maps, dan draf siap kirim (`mailto:` / WhatsApp / salin).
+- **Pipeline ML & FastAPI** (`ml-api/`) — skrip kurasi cuaca cerah, templat SAM2, pelatihan eksperimen E0–E3, ekspor `metrics.json`, dan server FastAPI `POST /segment`.
 - **Riset** (`/{id|en}/riset` + `dataset`, `metode`, `eksperimen`, `hasil`, `batasan`) dan **Tentang** (`/{id|en}/tentang`) — rencana dan dokumentasi penelitian.
 
 ## Status data (penting)

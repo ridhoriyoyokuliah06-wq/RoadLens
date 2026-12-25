@@ -8,4 +8,10 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .taste-skill/inspect*
+data/reports.json
+data/*.tmp
+ml-api/runs/
+ml-api/datasets/
+ml-api/*.pt
+ml-api/__pycache__/
 .DS_Store

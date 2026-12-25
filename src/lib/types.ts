@@ -82,3 +82,32 @@ export type MetricsFile = {
   };
   experiments: ExperimentRow[];
 };
+
+export type ReportStatus = "new" | "verified" | "in_progress" | "done";
+
+export type RoadReport = {
+  id: string;
+  createdAt: string;
+  updatedAt: string;
+  status: ReportStatus;
+  source: "sample" | "live";
+  model: string;
+  variant: "baseline" | "improved";
+  photoName: string;
+  /** thumbnail kecil (JPEG data URL atau path sampel) */
+  thumbnail: string;
+  classes: DamageClass[];
+  instanceCount: number;
+  areaRatio: number;
+  worstSeverity: Severity | null;
+  location: {
+    address: string;
+    lat: number | null;
+    lng: number | null;
+  };
+  reporter: {
+    name: string;
+    contact: string;
+  };
+  notes: string;
+};

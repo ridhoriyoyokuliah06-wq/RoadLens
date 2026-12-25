@@ -28,11 +28,13 @@ const PAGES = [
   "/riset/hasil",
   "/riset/batasan",
   "/tentang",
+  "/laporan",
 ];
 
 const REDIRECTS = [
   ["/", "/id"],
   ["/demo", "/id/demo"],
+  ["/laporan", "/id/laporan"],
   ["/riset", "/id/riset"],
   ["/riset/dataset", "/id/riset/dataset"],
   ["/tentang", "/id/tentang"],
@@ -92,7 +94,7 @@ async function run() {
           ["x-content-type-options", "nosniff"],
           ["referrer-policy", "strict-origin-when-cross-origin"],
           ["x-frame-options", "SAMEORIGIN"],
-          ["permissions-policy", "camera=()"],
+          ["permissions-policy", "camera=(self)"],
         ]) {
           const val = res.headers.get(hdr) || "";
           if (!val.toLowerCase().includes(expected.toLowerCase())) {
@@ -148,6 +150,51 @@ async function run() {
     }
   } else {
     console.log(" SKIP POST /api/segment 503 check (EXPECT_LIVE=1)");
+  }
+
+  /* 6. API laporan CRUD lifecycle (dan bersihkan kembali setelah uji) */
+  const listBefore = await fetch(`${BASE}/api/reports`);
+  if (listBefore.status === 200) ok("GET /api/reports -> 200");
+  else fail(`GET /api/reports -> ${listBefore.status}`);
+
+  const createRes = await fetch(`${BASE}/api/reports`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      source: "sample",
+      model: "yolo26n-seg",
+      variant: "improved",
+      photoName: "smoke.webp",
+      thumbnail: "/img/newport-whitepit-lane-pot-hole-3.webp",
+      classes: ["D40", "D20"],
+      instanceCount: 2,
+      areaRatio: 0.109,
+      worstSeverity: "high",
+      location: { address: "Uji asap RoadLens", lat: -6.9025, lng: 107.6186 },
+      reporter: { name: "Smoke", contact: "" },
+      notes: "Data uji otomatis (akan dihapus).",
+    }),
+  });
+  const createdJson = await createRes.json().catch(() => ({}));
+  const tid = createdJson.report?.id;
+  if (createRes.status === 201 && tid) {
+    ok(`POST /api/reports -> 201 (${tid})`);
+    const patchRes = await fetch(`${BASE}/api/reports/${encodeURIComponent(tid)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "verified" }),
+    });
+    const patchedJson = await patchRes.json().catch(() => ({}));
+    if (patchRes.status === 200 && patchedJson.report?.status === "verified") {
+      ok(`PATCH /api/reports/${tid} -> verified`);
+    } else {
+      fail(`PATCH /api/reports/${tid} -> ${patchRes.status}`);
+    }
+    const delRes = await fetch(`${BASE}/api/reports/${encodeURIComponent(tid)}`, { method: "DELETE" });
+    if (delRes.status === 200) ok(`DELETE /api/reports/${tid} -> 200 (dibersihkan)`);
+    else fail(`DELETE /api/reports/${tid} -> ${delRes.status}`);
+  } else {
+    fail(`POST /api/reports -> ${createRes.status} ${JSON.stringify(createdJson)}`);
   }
 
   console.log("");

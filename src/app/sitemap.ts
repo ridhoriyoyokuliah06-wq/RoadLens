@@ -13,6 +13,7 @@ const PAGES: PageKey[] = [
   "hasil",
   "batasan",
   "tentang",
+  "laporan",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

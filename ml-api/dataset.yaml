@@ -1,0 +1,13 @@
+# Konfigurasi dataset YOLO-Seg untuk RoadLens (4 kelas kerusakan RDD2022).
+# Sesuaikan `path` ke lokasi folder dataset hasil kurasi + konversi mask.
+
+path: ./datasets/roadlens_seg
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: D00  # Retak memanjang / Longitudinal crack
+  1: D10  # Retak melintang / Transverse crack
+  2: D20  # Retak buaya / Alligator crack
+  3: D40  # Lubang / Pothole

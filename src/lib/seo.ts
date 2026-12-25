@@ -12,7 +12,8 @@ export type PageKey =
   | "eksperimen"
   | "hasil"
   | "batasan"
-  | "tentang";
+  | "tentang"
+  | "laporan";
 
 export const PAGE_PATHS: Record<PageKey, string> = {
   home: "",
@@ -24,6 +25,7 @@ export const PAGE_PATHS: Record<PageKey, string> = {
   hasil: "/riset/hasil",
   batasan: "/riset/batasan",
   tentang: "/tentang",
+  laporan: "/laporan",
 };
 
 /** Metadata SEO unik per halaman & locale: title, description, canonical, hreflang, OG, Twitter. */

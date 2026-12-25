@@ -7,8 +7,10 @@ import { CLASS_META, SAMPLES, SAMPLE_RESULTS } from "@/lib/samples";
 import type { DamageClass, DetectionResult, LightReading, Severity } from "@/lib/types";
 import { CLASS_ORDER, dec, filterInstances, pct, severityLabel, summary, variantOf, verdictLabel } from "@/lib/ui";
 import { formatBytes, isAcceptableFile, prepareFile } from "@/lib/image";
+import { extractExifGps } from "@/lib/exif";
 import { parseDetectionResult } from "@/lib/validate";
 import { MaskLayer } from "@/components/mask-layer";
+import { ReportForm } from "@/components/report-form";
 
 type Variant = "baseline" | "improved";
 type Phase = "idle" | "working" | "done" | "error";
@@ -103,11 +105,13 @@ export function Workspace({
   locale,
   t,
   extra,
+  reportDict,
   live,
 }: {
   locale: Locale;
   t: Dict["demo"];
   extra: Extra;
+  reportDict: Dict["report"];
   live: boolean;
 }) {
   const [source, setSource] = useState<Source | null>({ kind: "sample", id: FIRST_SAMPLE.id });
@@ -140,6 +144,7 @@ export function Workspace({
   });
   const [hover, setHover] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [exifGps, setExifGps] = useState<{ lat: number; lng: number } | null>(null);
   const [history, setHistory] = useState<HistEntry[]>([]);
   const [saved, setSaved] = useState(false);
 
@@ -275,6 +280,7 @@ export function Workspace({
       blobRef.current = null;
       setSource({ kind: "sample", id: sid });
       setFileName(null);
+      setExifGps(null);
       setPreview({ url: s.src, width: s.width, height: s.height, bytesBefore: 0, bytesAfter: 0, owned: false });
       setLight(null);
       void execute({ kind: "sample", id: sid }, model);
@@ -291,11 +297,12 @@ export function Workspace({
       }
       setError(null);
       try {
-        const prepared = await prepareFile(file);
+        const [prepared, gps] = await Promise.all([prepareFile(file), extractExifGps(file)]);
         releasePreview(preview);
         blobRef.current = prepared.blob;
         setSource({ kind: "file" });
         setFileName(file.name);
+        setExifGps(gps);
         setPreview({
           url: prepared.url,
           width: prepared.width,
@@ -319,6 +326,7 @@ export function Workspace({
     blobRef.current = null;
     setSource(null);
     setFileName(null);
+    setExifGps(null);
     setPreview(null);
     setBase(null);
     setLight(null);
@@ -415,6 +423,57 @@ export function Workspace({
     };
     download(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `roadlens-${Date.now()}.json`);
   };
+
+  /** Thumbnail JPEG kecil beserta overlay mask untuk disimpan pada tiket laporan. */
+  const buildReportThumbnail = useCallback((): Promise<string> => {
+    if (!preview || !displayed) return Promise.resolve("");
+    const w = 480;
+    const h = Math.max(1, Math.round((w * displayed.height) / Math.max(1, displayed.width)));
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext("2d");
+          if (!ctx) return resolve("");
+          ctx.drawImage(img, 0, 0, w, h);
+          for (const d of shown) {
+            const color = CLASS_META[d.cls].color;
+            ctx.save();
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            if (d.shape.kind === "polygon") {
+              ctx.beginPath();
+              d.shape.points.forEach(([x, y], i) => (i ? ctx.lineTo(x * w, y * h) : ctx.moveTo(x * w, y * h)));
+              ctx.closePath();
+              ctx.globalAlpha = opacity;
+              ctx.fillStyle = color;
+              ctx.fill();
+              ctx.globalAlpha = 0.95;
+              ctx.lineWidth = 2;
+              ctx.strokeStyle = color;
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              d.shape.points.forEach(([x, y], i) => (i ? ctx.lineTo(x * w, y * h) : ctx.moveTo(x * w, y * h)));
+              ctx.globalAlpha = Math.min(1, opacity + 0.35);
+              ctx.lineWidth = Math.max(2, d.shape.width * w);
+              ctx.strokeStyle = color;
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+          resolve(c.toDataURL("image/jpeg", 0.72));
+        } catch {
+          resolve("");
+        }
+      };
+      img.onerror = () => resolve("");
+      img.src = preview.url;
+    });
+  }, [displayed, opacity, preview, shown]);
 
   /* ---------- saved reports (this browser only) ---------- */
   const saveHistory = async () => {
@@ -549,6 +608,19 @@ export function Workspace({
               <b>{extra.compressed}</b> {formatBytes(preview.bytesBefore)} → {formatBytes(preview.bytesAfter)}
             </p>
           )}
+          <label className="btn btn--sm btn--outline cam-btn">
+            <input
+              type="file"
+              accept="image/*"
+              capture="environment"
+              onChange={(e) => {
+                void pickFile(e.target.files?.[0]);
+                e.currentTarget.value = "";
+              }}
+              aria-label={reportDict.cameraBtn}
+            />
+            {reportDict.cameraBtn}
+          </label>
         </section>
 
         <section className="panel panel--paper" data-reveal style={rv(70)}>
@@ -950,6 +1022,25 @@ export function Workspace({
             <div className="wsnote" data-reveal style={{ ...rv(120), marginTop: 8 }}>
               <b>{displayed.meta.source === "live" ? t.noteLive : t.noteSample}</b>
             </div>
+
+            <ReportForm
+              locale={locale}
+              t={reportDict}
+              source={displayed.meta.source}
+              model={displayed.meta.model}
+              variant={displayed.meta.variant}
+              photoName={
+                source?.kind === "sample"
+                  ? SAMPLES.find((s) => s.id === source.id)?.id ?? "sample"
+                  : fileName ?? "upload.jpg"
+              }
+              classes={CLASS_ORDER.filter((c) => shown.some((d) => d.cls === c))}
+              instanceCount={sum.count}
+              areaRatio={sum.area}
+              worstSeverity={sum.worst}
+              initialGps={exifGps}
+              getThumbnail={buildReportThumbnail}
+            />
           </>
         )}
       </div>

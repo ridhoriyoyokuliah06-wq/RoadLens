@@ -7,7 +7,7 @@ import { MobileNav } from "./mobile-nav";
 type Props = {
   locale: Locale;
   variant?: "hero" | "solid";
-  active?: "demo" | "riset" | "dataset" | "hasil" | "tentang";
+  active?: "demo" | "riset" | "dataset" | "hasil" | "laporan" | "tentang";
 };
 
 export function SiteHeader({ locale, variant = "solid", active }: Props) {
@@ -16,6 +16,7 @@ export function SiteHeader({ locale, variant = "solid", active }: Props) {
 
   const items = [
     { href: `${base}/demo`, label: d.demo, active: active === "demo" },
+    { href: `${base}/laporan`, label: d.reports, active: active === "laporan" },
     { href: `${base}/riset`, label: d.research, active: active === "riset" },
     { href: `${base}/riset/dataset`, label: d.dataset, active: active === "dataset" },
     { href: `${base}/riset/hasil`, label: d.results, active: active === "hasil" },

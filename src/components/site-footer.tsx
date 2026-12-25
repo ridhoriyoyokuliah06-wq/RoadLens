@@ -80,6 +80,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <Link href={`${base}/demo`}>{n.demo}</Link>
               </li>
               <li>
+                <Link href={`${base}/laporan`}>{n.reports}</Link>
+              </li>
+              <li>
                 <Link href={`${base}/riset`}>{n.research}</Link>
               </li>
               <li>
