@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getModelEndpoint } from "@/lib/model";
 import { parseDetectionResult } from "@/lib/validate";
 
 export const runtime = "nodejs";
@@ -61,9 +62,9 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const endpoint = process.env.MODEL_ENDPOINT?.trim() || process.env.NEXT_PUBLIC_MODEL_ENDPOINT?.trim() || "";
+  const endpoint = getModelEndpoint();
   if (!endpoint) {
-    return fail("not_configured", 503, { message: "MODEL_ENDPOINT is not set." });
+    return fail("not_configured", 503, { message: "MODEL_ENDPOINT or ML_API_URL is not configured." });
   }
 
   const rl = rateLimited(clientIp(req));
@@ -119,6 +120,9 @@ export async function POST(req: NextRequest) {
   }
 
   if (!upstream.ok) {
+    if (upstream.status === 503) {
+      return fail("weights_not_found", 503);
+    }
     return fail("upstream_failed", 502, { status: upstream.status });
   }
 

@@ -5,7 +5,7 @@ import { getDict } from "@/i18n/dict";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Workspace } from "@/components/workspace";
-import { IS_LIVE } from "@/lib/model";
+import { isModelLive } from "@/lib/model";
 import { pageMetadata } from "@/lib/seo";
 
 /**
@@ -32,6 +32,7 @@ export default async function DemoPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const d = getDict(locale);
+  const live = await isModelLive();
 
   return (
     <>
@@ -43,8 +44,8 @@ export default async function DemoPage({
             <p data-reveal>{d.demo.lede}</p>
           </div>
           <div style={{ paddingBottom: "clamp(64px, 8vw, 120px)" }}>
-            {/* IS_LIVE dihitung di server: MODEL_ENDPOINT tanpa awalan NEXT_PUBLIC_ tidak ada di bundel klien. */}
-            <Workspace locale={locale} t={d.demo} extra={d.workspace} reportDict={d.report} live={IS_LIVE} />
+            {/* Status LIVE dihitung di server saat runtime (mendukung MODEL_ENDPOINT maupun binding ML_API_URL). */}
+            <Workspace locale={locale} t={d.demo} extra={d.workspace} reportDict={d.report} live={live} />
           </div>
         </div>
       </main>
