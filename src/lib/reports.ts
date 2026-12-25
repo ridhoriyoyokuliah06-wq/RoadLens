@@ -1,17 +1,21 @@
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import type { DamageClass, ReportStatus, RoadReport, Severity } from "./types";
 
 /**
  * Penyimpanan laporan lokal berbasis berkas JSON (`data/reports.json`).
  *
- * Cocok untuk pengujian & demo EXPO luring tanpa dependensi tambahan.
- * Untuk produksi multi-instansi (mis. Vercel serverless), ganti modul ini dengan
- * database eksternal (Supabase/Postgres) + object storage untuk foto.
+ * Di Vercel serverless, direktori proyek bersifat read-only sehingga otomatis
+ * memakai `os.tmpdir()/roadlens/reports.json` (bersifat sementara per instance).
+ * Untuk produksi permanen multi-instansi, ganti modul ini dengan Supabase/Postgres
+ * + object storage untuk foto.
  */
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "roadlens")
+  : path.join(process.cwd(), "data");
 const STORE_PATH = path.join(DATA_DIR, "reports.json");
 const MAX_REPORTS = 200;
 const MAX_THUMB_LEN = 320_000; // ~240 KB base64 JPEG data URL
