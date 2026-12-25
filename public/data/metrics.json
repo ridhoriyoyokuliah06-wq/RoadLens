@@ -1,0 +1,80 @@
+{
+  "status": "pending",
+  "updated": null,
+  "note": {
+    "id": "Angka di berkas ini dibaca langsung oleh situs. Isi setelah pelatihan dan evaluasi selesai, tanpa perlu mengubah komponen.",
+    "en": "The numbers in this file are read directly by the site. Fill them in after training and evaluation, without touching any component."
+  },
+  "headline": {
+    "map50": null,
+    "miou": null,
+    "latency": null,
+    "images": 47420
+  },
+  "experiments": [
+    {
+      "id": "E0",
+      "name": { "id": "Baseline", "en": "Baseline" },
+      "detail": {
+        "id": "YOLO26n-seg, bobot COCO, augmentasi bawaan",
+        "en": "YOLO26n-seg, COCO weights, default augmentation"
+      },
+      "map50": null,
+      "map5095": null,
+      "precision": null,
+      "recall": null,
+      "miou": null,
+      "latency": null,
+      "params": 2.7,
+      "highlight": false
+    },
+    {
+      "id": "E1",
+      "name": { "id": "Augmentasi iluminasi", "en": "Illumination augmentation" },
+      "detail": {
+        "id": "E0 ditambah simulasi silau, bayangan, dan variasi HSV",
+        "en": "E0 plus simulated glare, shadow, and HSV variation"
+      },
+      "map50": null,
+      "map5095": null,
+      "precision": null,
+      "recall": null,
+      "miou": null,
+      "latency": null,
+      "params": 2.7,
+      "highlight": false
+    },
+    {
+      "id": "E2",
+      "name": { "id": "Modul perhatian", "en": "Attention module" },
+      "detail": {
+        "id": "E1 ditambah CBAM pada leher jaringan",
+        "en": "E1 plus CBAM on the network neck"
+      },
+      "map50": null,
+      "map5095": null,
+      "precision": null,
+      "recall": null,
+      "miou": null,
+      "latency": null,
+      "params": null,
+      "highlight": false
+    },
+    {
+      "id": "E3",
+      "name": { "id": "TTA saat inferensi", "en": "Inference-time TTA" },
+      "detail": {
+        "id": "E2 ditambah pengujian multi-skala",
+        "en": "E2 plus multi-scale testing"
+      },
+      "map50": null,
+      "map5095": null,
+      "precision": null,
+      "recall": null,
+      "miou": null,
+      "latency": null,
+      "params": null,
+      "highlight": false
+    }
+  ]
+}
