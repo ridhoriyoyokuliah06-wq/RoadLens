@@ -16,13 +16,14 @@ Jalankan:
 
 from __future__ import annotations
 
+import hmac
 import io
 import os
 import time
 from typing import Literal
 
 import numpy as np
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from PIL import Image
 from ultralytics import YOLO  # type: ignore
 
@@ -33,9 +34,17 @@ CLASS_WEIGHT = {"DEP": 1.2, "RUT": 1.0, "UPH": 1.3, "POT": 1.6, "PAT": 0.8}
 BASELINE_WEIGHTS = os.getenv("BASELINE_WEIGHTS", "runs/E0/weights/best.pt")
 IMPROVED_WEIGHTS = os.getenv("IMPROVED_WEIGHTS", "runs/E3/weights/best.pt")
 MODEL_NAME = os.getenv("MODEL_NAME", "yolo26n-seg")
+API_KEY = os.getenv("ROADLENS_API_KEY", "").strip()
 
 app = FastAPI(title="RoadLens Inference API", version="0.1.0")
 _MODELS: dict[str, YOLO] = {}
+
+
+def check_api_key(x_api_key: str | None) -> None:
+    if not API_KEY:
+        return
+    if not x_api_key or not hmac.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="invalid_api_key")
 
 
 def get_model(variant: Literal["baseline", "improved"]) -> YOLO:
@@ -83,6 +92,15 @@ def polygon_area_norm(pts: list[list[float]]) -> float:
     return min(1.0, abs(s) * 0.5)
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "service": "RoadLens Inference API",
+        "health": "/health",
+        "segment": "POST /segment",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, object]:
     return {
@@ -90,6 +108,7 @@ def health() -> dict[str, object]:
         "model": MODEL_NAME,
         "baseline_ready": os.path.exists(BASELINE_WEIGHTS),
         "improved_ready": os.path.exists(IMPROVED_WEIGHTS),
+        "auth_required": bool(API_KEY),
     }
 
 
@@ -97,7 +116,9 @@ def health() -> dict[str, object]:
 async def segment(
     image: UploadFile = File(...),
     model: str = Form("improved"),
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
 ) -> dict[str, object]:
+    check_api_key(x_api_key)
     variant: Literal["baseline", "improved"] = "baseline" if model == "baseline" else "improved"
     raw = await image.read()
     try:

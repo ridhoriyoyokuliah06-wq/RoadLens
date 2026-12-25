@@ -106,10 +106,15 @@ export async function POST(req: NextRequest) {
   forward.append("image", image, `image.${ext}`);
   forward.append("model", model);
 
+  const upstreamHeaders: Record<string, string> = {};
+  const apiKey = process.env.MODEL_API_KEY?.trim();
+  if (apiKey) upstreamHeaders["X-API-Key"] = apiKey;
+
   let upstream: Response;
   try {
     upstream = await fetch(endpoint, {
       method: "POST",
+      headers: upstreamHeaders,
       body: forward,
       signal: AbortSignal.timeout(55_000),
       cache: "no-store",
@@ -122,6 +127,9 @@ export async function POST(req: NextRequest) {
   if (!upstream.ok) {
     if (upstream.status === 503) {
       return fail("weights_not_found", 503);
+    }
+    if (upstream.status === 401) {
+      return fail("upstream_unauthorized", 502);
     }
     return fail("upstream_failed", 502, { status: upstream.status });
   }
