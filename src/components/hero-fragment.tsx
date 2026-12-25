@@ -25,6 +25,7 @@ export function HeroFragment({ locale, t }: { locale: Locale; t: Dict["hero"]["f
           alt="Lubang jalan dan retak buaya di sekelilingnya pada siang cerah"
           fetchPriority="high"
         />
+        <div className="frag__scan" aria-hidden="true" />
         <MaskLayer
           width={sample.width}
           height={sample.height}
@@ -35,7 +36,10 @@ export function HeroFragment({ locale, t }: { locale: Locale; t: Dict["hero"]["f
           locale={locale}
         />
         <div className="frag__hud">
-          <span>{t.sample}</span>
+          <span>
+            <i className="frag__pulse" aria-hidden="true" />
+            {t.sample}
+          </span>
           <span>{sample.meta.ms} ms</span>
         </div>
       </div>

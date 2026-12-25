@@ -171,6 +171,11 @@
   padding: 16px;
   display: grid;
   gap: 4px;
+  transition: transform 0.28s var(--ease), background 0.2s;
+}
+
+.metric:hover {
+  transform: translateY(-3px);
 }
 
 .metric b {
@@ -277,11 +282,16 @@
   gap: 10px;
   align-content: start;
   min-height: 190px;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.28s var(--ease);
 }
 
 .hubcard:hover {
   background: #c9c8c3;
+  transform: translateY(-4px);
+}
+
+.hubcard:hover .hubcard__go {
+  gap: 12px;
 }
 
 .hubcard h3 {

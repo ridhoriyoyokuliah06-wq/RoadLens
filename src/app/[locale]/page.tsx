@@ -84,12 +84,29 @@ export default async function LandingPage({
           </div>
 
           <div className="hero__right">
+            <img
+              className="hero__bg"
+              src="/img/newport-whitepit-lane-pot-hole.webp"
+              width={1024}
+              height={768}
+              alt=""
+              aria-hidden="true"
+            />
+            <div className="hero__scrim" aria-hidden="true" />
+            <div className="hero__lane" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
             <HeroFragment locale={locale} t={d.hero.frag} />
           </div>
         </section>
 
         {/* ================= showcase ================= */}
-        <section className="section" aria-labelledby="workspace-title">
+        <section className="showcase-band" aria-labelledby="workspace-title">
           <div className="shell">
             <div className="sechead" data-reveal>
               <h2 id="workspace-title">{d.showcase.title}</h2>
@@ -177,6 +194,7 @@ export default async function LandingPage({
                   alt="Lubang dan retak buaya dengan mask segmentasi"
                   loading="lazy"
                 />
+                <div className="stepcard__scan" aria-hidden="true" />
                 <MaskLayer
                   width={pothole.width}
                   height={pothole.height}
@@ -234,27 +252,27 @@ export default async function LandingPage({
               </div>
 
               <div className="tile" data-reveal style={delay(60)}>
-                <b>{n.format(metrics.headline.images ?? 6332)}</b>
+                <b data-countup={metrics.headline.images ?? 6332}>{n.format(metrics.headline.images ?? 6332)}</b>
                 <span>{d.board.tiles.images}</span>
               </div>
               <div className="tile" data-reveal style={delay(110)}>
-                <b>1</b>
+                <b data-countup={1}>1</b>
                 <span>{d.board.tiles.countries}</span>
               </div>
               <div className="tile" data-reveal style={delay(160)}>
-                <b>5</b>
+                <b data-countup={5}>5</b>
                 <span>{d.board.tiles.classes}</span>
               </div>
               <div className="tile" data-reveal style={delay(60)}>
-                <b>{experiments}</b>
+                <b data-countup={experiments}>{experiments}</b>
                 <span>{d.board.tiles.experiments}</span>
               </div>
               <div className="tile" data-reveal style={delay(110)}>
-                <b>2</b>
+                <b data-countup={2}>2</b>
                 <span>{d.board.tiles.models}</span>
               </div>
               <div className="tile" data-reveal style={delay(160)}>
-                <b>1</b>
+                <b data-countup={1}>1</b>
                 <span>{d.board.tiles.perPhoto}</span>
               </div>
               <div className="tile tile--pending" data-reveal style={delay(210)}>

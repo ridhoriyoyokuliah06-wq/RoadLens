@@ -47,6 +47,78 @@
   overflow: hidden;
 }
 
+/* latar foto aspal nyata + scrim gelap datar + gerak Ken Burns halus */
+.hero__bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.36;
+  filter: grayscale(0.35) contrast(1.08);
+  animation: road-drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 23, 18, 0.72);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes road-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.07) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+/* motif marka jalan putus-putus di tepi kiri panggung hero */
+.hero__lane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 14px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__lane i {
+  display: block;
+  width: 100%;
+  flex: 0 0 42px;
+  background: var(--accent);
+  animation: lane-pulse 3.6s ease-in-out infinite;
+}
+
+.hero__lane i:nth-child(2n) {
+  background: var(--paper);
+  opacity: 0.75;
+  animation-delay: 0.9s;
+}
+
+@keyframes lane-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
 .hero__glowline {
   position: absolute;
   inset: auto 0 0 auto;
@@ -57,12 +129,24 @@
 
 /* the hero fragment: a real, working detector panel */
 .frag {
-  width: min(460px, 100%);
+  width: min(470px, 100%);
   background: #16150f;
   color: var(--stage-ink);
   font-family: var(--font-display), sans-serif;
   position: relative;
   z-index: 1;
+  animation: frag-enter 0.85s var(--ease) 0.14s both;
+}
+
+@keyframes frag-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .frag__stage {
@@ -76,6 +160,63 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.frag:hover .frag__stage img {
+  transform: scale(1.025);
+}
+
+/* berkas pemindaian computer-vision (warna datar, tanpa gradient) */
+.frag__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 22px;
+  background: rgba(36, 86, 214, 0.16);
+  border-bottom: 3px solid rgba(58, 106, 238, 0.92);
+  pointer-events: none;
+  z-index: 3;
+  animation: cv-sweep 4.4s var(--ease) infinite;
+}
+
+@keyframes cv-sweep {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(360px);
+    opacity: 0;
+  }
+}
+
+.frag__pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4e80ff;
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: hud-blink 1.8s ease-in-out infinite;
+}
+
+@keyframes hud-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
 }
 
 .frag__hint {
@@ -93,6 +234,7 @@
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
+  z-index: 4;
 }
 
 .frag__hud span {
@@ -237,16 +379,34 @@
   color: var(--ink-soft);
 }
 
-/* ---------- showcase panel ---------------------------------------------- */
+/* ---------- showcase band (panggung gelap penuh untuk kontras dramatis) -- */
+.showcase-band {
+  background: var(--stage);
+  color: var(--stage-ink);
+  padding-block: clamp(72px, 9vw, 132px);
+}
+
+.showcase-band .sechead h2 {
+  color: var(--paper);
+}
+
+.showcase-band .sechead p {
+  color: #c9c7be;
+}
+
+.showcase-band .underpanel {
+  color: #b5b3aa;
+}
+
 .showcase {
-  width: min(900px, 100%);
+  width: min(1080px, 100%);
 }
 
 .stagepanel {
   display: grid;
-  grid-template-columns: 62fr 38fr;
-  background: var(--stage);
-  min-height: 520px;
+  grid-template-columns: 64fr 36fr;
+  background: #16150f;
+  min-height: 540px;
   color: var(--stage-ink);
 }
 
@@ -309,13 +469,17 @@
 
 .ctrlrow--stack {
   display: grid;
+  grid-template-columns: 1fr;
+  justify-content: stretch;
   gap: 4px;
   padding-block: 10px;
 }
 
 .ctrlrow--stack > span {
+  width: 100%;
   display: flex;
   justify-content: space-between;
+  gap: 16px;
 }
 
 .classlist {
@@ -668,11 +832,75 @@
   font-family: var(--font-display), sans-serif;
 }
 
+/* transisi halus pada overlay mask segmentasi */
+.stage__svg g,
+.stage__svg polygon,
+.stage__svg polyline,
+.tag {
+  transition: opacity 0.24s var(--ease), fill-opacity 0.24s var(--ease), stroke-opacity 0.24s var(--ease);
+}
+
+.stepcard__scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16px;
+  background: rgba(36, 86, 214, 0.16);
+  border-bottom: 2px solid rgba(58, 106, 238, 0.9);
+  pointer-events: none;
+  animation: cv-sweep 4.8s var(--ease) infinite;
+}
+
+.step__card {
+  transition: transform 0.32s var(--ease);
+}
+
+.step__card:hover {
+  transform: translateY(-4px);
+}
+
+.step__card img {
+  transition: transform 0.55s var(--ease);
+}
+
+.step__card:hover img {
+  transform: scale(1.045);
+}
+
 /* ---------- closing cta -------------------------------------------------- */
 .closing {
+  position: relative;
+  overflow: hidden;
   background: var(--ink);
   color: var(--paper);
-  padding-block: clamp(80px, 10vw, 148px);
+  padding-block: clamp(88px, 11vw, 156px);
+}
+
+.closing__bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: grayscale(0.45) contrast(1.1);
+  animation: road-drift 28s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.closing__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 23, 18, 0.74);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.closing .shell {
+  position: relative;
+  z-index: 1;
 }
 
 .closing__sentence {

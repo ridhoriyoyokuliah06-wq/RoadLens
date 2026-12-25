@@ -53,6 +53,16 @@ export function ClosingCta({ locale, t }: { locale: Locale; t: Dict["closing"] }
 
   return (
     <section className="closing" aria-label={locale === "id" ? "Mulai dari foto Anda" : "Start with your photo"}>
+      <img
+        className="closing__bg"
+        src="/img/asphalt-cracks-42291397720.webp"
+        width={1024}
+        height={684}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+      <div className="closing__scrim" aria-hidden="true" />
       <div className="shell">
         <p className="closing__sentence">
           <span>{t.before}</span>

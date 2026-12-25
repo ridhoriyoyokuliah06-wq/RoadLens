@@ -50,7 +50,7 @@
   --step-head: clamp(1.75rem, 1.25rem + 2.3vw, 3.125rem);
   --step-display: clamp(2rem, 1.1rem + 4.4vw, 3.75rem);
 
-  --ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ---------- reset -------------------------------------------------------- */
@@ -300,6 +300,22 @@ p {
 }
 
 /* ---------- actions ------------------------------------------------------ */
+/* transisi masuk halus setiap pindah halaman */
+main {
+  animation: main-enter 0.42s var(--ease) both;
+}
+
+@keyframes main-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -316,15 +332,17 @@ p {
   border-radius: var(--radius);
   transition:
     background 0.2s,
-    transform 0.2s var(--ease);
+    transform 0.24s var(--ease),
+    gap 0.24s var(--ease);
 }
 
 .btn:hover {
   background: #1b46b8;
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 .btn.btn--ghost {
@@ -416,6 +434,16 @@ html:not(.js) .mask-line > span {
   .mask-line > span {
     transform: none;
     transition: none;
+  }
+
+  main,
+  .hero__bg,
+  .closing__bg,
+  .hero__lane i,
+  .frag__scan,
+  .frag__pulse,
+  .stepcard__scan {
+    animation: none !important;
   }
 
   *,
