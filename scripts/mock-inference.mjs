@@ -18,7 +18,7 @@ function sampleResult(model) {
   const instances = [
     {
       id: "m1",
-      cls: "D40",
+      cls: "POT",
       conf: improved ? 0.91 : 0.78,
       areaRatio: 0.032,
       bbox: [0.3, 0.36, 0.28, 0.22],
@@ -39,7 +39,7 @@ function sampleResult(model) {
     },
     {
       id: "m2",
-      cls: "D20",
+      cls: "DEP",
       conf: improved ? 0.76 : 0.58,
       areaRatio: 0.074,
       bbox: [0.16, 0.26, 0.64, 0.48],
@@ -65,7 +65,7 @@ function sampleResult(model) {
   if (improved) {
     instances.push({
       id: "m3",
-      cls: "D00",
+      cls: "RUT",
       conf: 0.66,
       areaRatio: 0.011,
       bbox: [0.64, 0.12, 0.08, 0.54],

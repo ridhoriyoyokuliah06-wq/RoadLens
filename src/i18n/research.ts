@@ -9,8 +9,8 @@ const id = {
       {
         href: "/riset/dataset",
         title: "Dataset & kurasi",
-        blurb: "RDD2022, protokol penyaringan cuaca cerah, dan asal-usul mask.",
-        meta: "47.420 citra · 6 negara · 4 kelas",
+        blurb: "PDD2026 (Lampung, Indonesia), protokol penyaringan cuaca cerah, dan anotasi poligon.",
+        meta: "6.332 citra · 1024×1024 · 5 kelas",
       },
       {
         href: "/riset/metode",
@@ -40,7 +40,7 @@ const id = {
     loopTitle: "Alur kerja riset",
     loop: [
       ["Kurasi", "Saring data cuaca cerah dengan ambang terukur."],
-      ["Anotasi", "Ubah kotak menjadi mask lewat SAM2 dan koreksi manual."],
+      ["Anotasi", "Gunakan poligon pixel-level bawaan PDD2026 (format YOLO-Seg) dan audit kualitas."],
       ["Latih", "Satu variabel berubah di tiap varian."],
       ["Uji", "Evaluasi pada set uji tersimpan dan set uji lapangan Indonesia."],
       ["Laporkan", "Angka masuk berkas evaluasi, situs membacanya."],
@@ -49,21 +49,21 @@ const id = {
 
   dataset: {
     title: "Dataset & kurasi",
-    lede: "RDD2022 berisi 47.420 citra dari enam negara, seluruhnya beranotasi kotak. Yang dipakai di sini adalah subset cuaca cerah yang disaring dengan aturan terukur.",
+    lede: "PDD2026 berisi 6.332 citra RGB (1024×1024) dari jalan beraspal di Lampung, Indonesia, seluruhnya beranotasi poligon pixel-level format YOLO-Seg untuk lima kelas deformasi permukaan.",
     facts: [
-      { v: "47.420", l: "citra RDD2022" },
-      { v: "6", l: "negara asal data" },
-      { v: "4", l: "kelas kerusakan" },
-      { v: "0", l: "mask bawaan, dibuat ulang" },
+      { v: "6.332", l: "citra PDD2026" },
+      { v: "1024²", l: "resolusi RGB" },
+      { v: "5", l: "kelas deformasi" },
+      { v: "4.450", l: "citra latih (70%)" },
     ],
     sourceTitle: "Sumber data",
     sourceBody:
-      "Road Damage Dataset 2022 (RDD2022) dikumpulkan dari Jepang, India, Ceko, Norwegia, Amerika Serikat, dan Tiongkok. Anotasi aslinya berupa kotak pembatas untuk empat kelas: D00 retak memanjang, D10 retak melintang, D20 retak buaya, dan D40 lubang.",
-    sourceNote: "RDD2022 tidak memuat citra dari Indonesia, dan tidak menyediakan mask segmentasi.",
-    annotationTitle: "Dari kotak menjadi mask",
+      "Pavement Deformation Dataset 2026 (PDD2026, Mendeley Data DOI 10.17632/fgtjn9kjkd) dikumpulkan di Provinsi Lampung, Indonesia memakai beberapa kamera (Logitech C925e, Intel RealSense D455, GoPro HERO10, dan Samsung Galaxy A55). Lima kelasnya adalah: 0 Depression (Ambles), 1 Rutting (Alur), 2 Upheaval (Sungkur), 3 Pothole (Lubang), dan 4 Patching (Tambalan).",
+    sourceNote: "Dataset sudah mencakup jalan Indonesia dan sudah menyediakan mask poligon pixel-level; fokus kurasi di sini adalah menyaring kondisi cahaya cerah.",
+    annotationTitle: "Anotasi poligon bawaan",
     annotationBody:
-      "YOLO-Seg membutuhkan mask per instance, sedangkan RDD2022 hanya memberi kotak. Mask awal dibuat dengan SAM2 dari tiap kotak, lalu dikoreksi manual pada set emas. Kualitas mask diukur sebagai IoU terhadap set emas sebelum dipakai melatih.",
-    annotationNote: "Set emas direncanakan 150–300 citra yang dianotasi manual.",
+      "Seluruh citra PDD2026 dianotasi manual menggunakan poligon di CVAT dan diekspor langsung ke format YOLO-Seg (.txt + data.yaml). Tidak diperlukan pembuatan pseudo-mask tambahan, sehingga audit kualitas difokuskan pada konsistensi batas poligon dan sebaran tiap kelas.",
+    annotationNote: "Pembagian bawaan: 4.450 latih (70%), 1.282 validasi (20%), dan 600 uji (10%).",
     protocolTitle: "Protokol cuaca cerah",
     protocolBody:
       "Citra lolos hanya jika memenuhi tiga ambang berikut, lalu diperiksa ulang secara visual. Ambang ini yang membuat klaim cuaca cerah bisa dipertanggungjawabkan.",
@@ -85,7 +85,7 @@ const id = {
     localTitle: "Set uji lapangan",
     localBody:
       "Sebanyak 150–300 foto jalan di Indonesia dikumpulkan dari foto berlisensi terbuka yang sudah tersedia di internet, seperti Wikimedia Commons dan arsip sejenis. Dipilih foto siang cerah dari beberapa kota dengan sudut dan perangkat yang bervariasi, dan lisensi tiap foto dicatat. Set ini tidak dipakai melatih; ia hanya dipakai menguji apakah model terbaca di jalan yang berbeda dari data latih.",
-    pendingNote: "Jumlah akhir per negara dan sebaran kelas akan diisi setelah kurasi selesai.",
+    pendingNote: "Sebaran kelas dan hasil saring cuaca cerah akan diisi setelah audit dataset selesai.",
   },
 
   method: {
@@ -225,7 +225,7 @@ task: segment`,
       "Membandingkan dengan arsitektur segmentasi lain pada protokol yang sama.",
     ],
     caveat:
-      "Pembatasan cuaca saja belum cukup menjadi kebaruan. Kebaruan penelitian ini bertumpu pada protokol kurasi, pembuatan mask berbantuan SAM2, dan perbandingan varian yang terkendali.",
+      "Pembatasan cuaca saja belum cukup menjadi kebaruan. Kebaruan penelitian ini bertumpu pada protokol kurasi iluminasi PDD2026, augmentasi kondisi cahaya terarah, dan perbandingan varian yang terkendali.",
   },
 };
 
@@ -242,8 +242,8 @@ const en: ResearchDict = {
       {
         href: "/riset/dataset",
         title: "Dataset & curation",
-        blurb: "RDD2022, the clear-weather filter protocol, and where the masks come from.",
-        meta: "47,420 images · 6 countries · 4 classes",
+        blurb: "PDD2026 (Lampung, Indonesia), the clear-weather filter protocol, and polygon annotations.",
+        meta: "6,332 images · 1024×1024 · 5 classes",
       },
       {
         href: "/riset/metode",
@@ -273,7 +273,7 @@ const en: ResearchDict = {
     loopTitle: "Research workflow",
     loop: [
       ["Curate", "Filter clear-weather data with measured thresholds."],
-      ["Annotate", "Turn boxes into masks through SAM2 and manual correction."],
+      ["Annotate", "Use PDD2026's built-in pixel-level polygons (YOLO-Seg) and audit quality."],
       ["Train", "One variable changes per variant."],
       ["Test", "Evaluate on the held-out test set and the Indonesian field set."],
       ["Report", "Numbers go into the evaluation file, the site reads it."],
@@ -282,21 +282,21 @@ const en: ResearchDict = {
 
   dataset: {
     title: "Dataset & curation",
-    lede: "RDD2022 holds 47,420 images from six countries, all annotated with boxes only. What is used here is a clear-weather subset filtered by measured rules.",
+    lede: "PDD2026 holds 6,332 RGB images (1024×1024) from asphalt roads in Lampung, Indonesia, fully annotated with pixel-level YOLO-Seg polygons across five pavement deformation classes.",
     facts: [
-      { v: "47,420", l: "RDD2022 images" },
-      { v: "6", l: "countries of origin" },
-      { v: "4", l: "damage classes" },
-      { v: "0", l: "built-in masks, rebuilt from scratch" },
+      { v: "6,332", l: "PDD2026 images" },
+      { v: "1024²", l: "RGB resolution" },
+      { v: "5", l: "deformation classes" },
+      { v: "4,450", l: "train images (70%)" },
     ],
     sourceTitle: "Data source",
     sourceBody:
-      "The Road Damage Dataset 2022 (RDD2022) was collected in Japan, India, Czechia, Norway, the United States, and China. Its original annotations are bounding boxes for four classes: D00 longitudinal crack, D10 transverse crack, D20 alligator crack, and D40 pothole.",
-    sourceNote: "RDD2022 contains no images from Indonesia, and no segmentation masks.",
-    annotationTitle: "From boxes to masks",
+      "The Pavement Deformation Dataset 2026 (PDD2026, Mendeley Data DOI 10.17632/fgtjn9kjkd) was collected in Lampung Province, Indonesia using multiple devices (Logitech C925e, Intel RealSense D455, GoPro HERO10, and Samsung Galaxy A55). Its five classes are: 0 Depression, 1 Rutting, 2 Upheaval, 3 Pothole, and 4 Patching.",
+    sourceNote: "The dataset already covers Indonesian roads with pixel-level polygon masks; curation focuses on auditing and filtering clear-weather lighting.",
+    annotationTitle: "Built-in polygon annotations",
     annotationBody:
-      "YOLO-Seg needs a mask per instance, while RDD2022 only provides boxes. Initial masks are generated with SAM2 from each box, then corrected by hand on a gold set. Mask quality is measured as IoU against that gold set before training.",
-    annotationNote: "The gold set is planned at 150–300 manually annotated images.",
+      "Every PDD2026 image was manually polygon-annotated in CVAT and exported directly in YOLO-Seg format (.txt + data.yaml). No extra pseudo-mask generation is needed, so quality checks focus on boundary consistency and class balance.",
+    annotationNote: "Standard split: 4,450 train (70%), 1,282 validation (20%), and 600 test (10%).",
     protocolTitle: "Clear-weather protocol",
     protocolBody:
       "An image passes only if it meets all three thresholds below, then a visual check. These thresholds are what make the clear-weather claim defensible.",
@@ -318,7 +318,7 @@ const en: ResearchDict = {
     localTitle: "Field test set",
     localBody:
       "150–300 photos of Indonesian roads are compiled from openly licensed photos already available online, such as Wikimedia Commons and similar archives. Clear-daylight photos from several cities with varied angles and devices are selected, and each photo's licence is recorded. This set is never trained on; it only tests whether the model reads a road unlike its training data.",
-    pendingNote: "Final per-country counts and class distribution will be filled once curation is done.",
+    pendingNote: "Class balance and clear-weather filter counts will be filled once dataset auditing completes.",
   },
 
   method: {
@@ -458,7 +458,7 @@ task: segment`,
       "Compare against other segmentation architectures on the same protocol.",
     ],
     caveat:
-      "A weather restriction alone is not a contribution. The novelty here rests on the curation protocol, SAM2-assisted mask generation, and the controlled comparison of variants.",
+      "A weather restriction alone is not a contribution. The novelty here rests on the PDD2026 lighting curation protocol, targeted illumination augmentation, and controlled variant comparison.",
   },
 };
 

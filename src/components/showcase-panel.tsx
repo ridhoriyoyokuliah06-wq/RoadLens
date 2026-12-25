@@ -18,10 +18,11 @@ export function ShowcasePanel({ locale, t }: { locale: Locale; t: Dict["showcase
   const [showBox, setShowBox] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [enabled, setEnabled] = useState<Record<DamageClass, boolean>>({
-    D00: true,
-    D10: true,
-    D20: true,
-    D40: true,
+    DEP: true,
+    RUT: true,
+    UPH: true,
+    POT: true,
+    PAT: true,
   });
   const [hover, setHover] = useState<string | null>(null);
 
@@ -32,7 +33,7 @@ export function ShowcasePanel({ locale, t }: { locale: Locale; t: Dict["showcase
       acc[c] = base.instances.filter((d) => d.cls === c && d.conf >= threshold).length;
       return acc;
     },
-    { D00: 0, D10: 0, D20: 0, D40: 0 },
+    { DEP: 0, RUT: 0, UPH: 0, POT: 0, PAT: 0 },
   );
 
   return (

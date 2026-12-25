@@ -113,7 +113,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <span>
             © {new Date().getFullYear()} RoadLens · {d.rights}
           </span>
-          <span>Next.js 16 · YOLO26n-seg · RDD2022</span>
+          <span>Next.js 16 · YOLO26n-seg · PDD2026</span>
         </div>
 
         <p className="foot__credits">

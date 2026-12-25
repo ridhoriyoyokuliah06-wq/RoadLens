@@ -71,7 +71,7 @@ export function HeroFragment({ locale, t }: { locale: Locale; t: Dict["hero"]["f
         <div className="frag__row">
           <span>{t.classes}</span>
           <span className="frag__val">
-            {classes} / 4
+            {classes} / 5
           </span>
         </div>
 

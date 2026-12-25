@@ -137,10 +137,11 @@ export function Workspace({
   const [showBox, setShowBox] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [enabled, setEnabled] = useState<Record<DamageClass, boolean>>({
-    D00: true,
-    D10: true,
-    D20: true,
-    D40: true,
+    DEP: true,
+    RUT: true,
+    UPH: true,
+    POT: true,
+    PAT: true,
   });
   const [hover, setHover] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);

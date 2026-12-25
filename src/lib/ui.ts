@@ -1,7 +1,7 @@
 import type { DamageClass, Detection, DetectionResult, Severity } from "./types";
 import { CLASS_META } from "./samples";
 
-export const CLASS_ORDER: DamageClass[] = ["D00", "D10", "D20", "D40"];
+export const CLASS_ORDER: DamageClass[] = ["DEP", "RUT", "UPH", "POT", "PAT"];
 
 export function classColor(cls: DamageClass): string {
   return CLASS_META[cls].color;
@@ -20,7 +20,8 @@ export function pct(value: number, digits = 1, locale: "id" | "en" = "id"): stri
 }
 
 export function severityOf(areaRatio: number, cls: DamageClass): Severity {
-  const weight = cls === "D40" ? 1.6 : cls === "D20" ? 1.2 : 0.9;
+  const weight =
+    cls === "POT" ? 1.6 : cls === "UPH" ? 1.3 : cls === "DEP" ? 1.2 : cls === "RUT" ? 1.0 : 0.8;
   const score = areaRatio * 100 * weight;
   if (score >= 9) return "high";
   if (score >= 2.2) return "mid";

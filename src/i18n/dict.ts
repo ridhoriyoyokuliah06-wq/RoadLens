@@ -2,7 +2,7 @@ const id = {
   meta: {
     title: "RoadLens — Segmentasi kerusakan jalan pada cuaca cerah",
     description:
-      "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah. Model YOLO26-Seg, dataset RDD2022, tugas akhir Pengolahan Citra Digital.",
+      "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah. Model YOLO26n-seg, dataset PDD2026, tugas akhir Pengolahan Citra Digital.",
   },
 
   /* metadata SEO unik per halaman */
@@ -10,7 +10,7 @@ const id = {
     home: {
       title: "RoadLens — Segmentasi kerusakan jalan pada cuaca cerah",
       description:
-        "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah. Model YOLO26n-seg, dataset RDD2022, tugas akhir Pengolahan Citra Digital.",
+        "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah. Model YOLO26n-seg, dataset PDD2026, tugas akhir Pengolahan Citra Digital.",
     },
     demo: {
       title: "Detektor interaktif — RoadLens",
@@ -20,12 +20,12 @@ const id = {
     riset: {
       title: "Riset — RoadLens",
       description:
-        "Dokumentasi penelitian deteksi dan segmentasi kerusakan jalan cuaca cerah: dataset RDD2022, metode YOLO26n-seg, rencana eksperimen, evaluasi, dan batasan.",
+        "Dokumentasi penelitian deteksi dan segmentasi kerusakan jalan cuaca cerah: dataset PDD2026, metode YOLO26n-seg, rencana eksperimen, evaluasi, dan batasan.",
     },
     dataset: {
       title: "Dataset & kurasi — RoadLens",
       description:
-        "Rancangan kurasi subset cuaca cerah dari RDD2022 (47.420 citra, 6 negara, 4 kelas kerusakan), protokol iluminasi, dan rencana set uji Indonesia.",
+        "Dataset PDD2026 (6.332 citra 1024×1024 dari Lampung, Indonesia, 5 kelas poligon pixel-level YOLO-Seg), protokol iluminasi cuaca cerah, dan pembagian data.",
     },
     metode: {
       title: "Metode & arsitektur — RoadLens",
@@ -40,7 +40,7 @@ const id = {
     hasil: {
       title: "Hasil & evaluasi — RoadLens",
       description:
-        "Papan skor evaluasi segmentasi kerusakan jalan: mAP50, mIoU, latensi per citra, metrik per kelas D00/D10/D20/D40, dan cara membacanya secara jujur.",
+        "Papan skor evaluasi segmentasi kerusakan jalan: mAP50, mIoU, latensi per citra, metrik per kelas DEP/RUT/UPH/POT/PAT, dan cara membacanya secara jujur.",
     },
     batasan: {
       title: "Batasan & rencana lanjutan — RoadLens",
@@ -141,7 +141,7 @@ const id = {
       lightShadow: "Bayangan",
       lightVerdict: "Cerah · lolos",
       segCount: "3 instance",
-      segClasses: "D20 · D40",
+      segClasses: "DEP · POT",
       segConf: "Keyakinan tertinggi 0,93",
       repSeverity: "Keparahan",
       repWorst: "Berat",
@@ -160,9 +160,9 @@ const id = {
     title: "Bukti, bukan klaim.",
     body: "Setiap angka di halaman ini punya sumber. Skor model dibaca langsung dari berkas evaluasi, bukan diketik manual.",
     tiles: {
-      images: "citra RDD2022 dari enam negara",
-      countries: "negara asal data, satu protokol kurasi",
-      classes: "kelas kerusakan: D00, D10, D20, D40",
+      images: "citra PDD2026 dari Lampung, Indonesia",
+      countries: "negara asal data (Indonesia)",
+      classes: "kelas deformasi: DEP, RUT, UPH, POT, PAT",
       experiments: "varian eksperimen berurutan",
       models: "varian model dibandingkan",
       perPhoto: "foto per deteksi, tanpa pra-proses manual",
@@ -320,14 +320,14 @@ const id = {
     stackTitle: "Perangkat",
     stack: [
       ["Model", "YOLO26n-seg, instance segmentation"],
-      ["Data", "RDD2022, 47.420 citra, 6 negara"],
+      ["Data", "PDD2026, 6.332 citra 1024×1024, Lampung (Indonesia)"],
       ["Situs", "Next.js 16, TypeScript, CSS tanpa kerangka"],
       ["Inferensi", "FastAPI + Ultralytics di layanan GPU"],
     ],
     timelineTitle: "Tahapan",
     timeline: [
       ["Kurasi data", "Penyaringan cuaca cerah dan pemisahan data per segmen jalan."],
-      ["Pseudo-mask", "Mask awal dari SAM2, dikoreksi manual pada set emas."],
+      ["Anotasi", "Poligon pixel-level bawaan PDD2026 (CVAT, format YOLO-Seg)."],
       ["Pelatihan", "Empat varian berurutan, satu variabel berubah tiap tahap."],
       ["Evaluasi", "mAP50, mAP50-95, IoU mask, presisi, recall, latensi."],
       ["Situs", "Antarmuka, integrasi model, dan pelaporan hasil."],
@@ -403,14 +403,14 @@ export const en: Dict = {
   meta: {
     title: "RoadLens — Road damage segmentation in clear weather",
     description:
-      "Detect and segment road damage from a single photo taken in clear weather. YOLO26-Seg, RDD2022, digital image processing capstone project.",
+      "Detect and segment road damage from a single photo taken in clear weather. YOLO26n-seg, PDD2026, digital image processing capstone project.",
   },
 
   pageMeta: {
     home: {
       title: "RoadLens — Road damage segmentation in clear weather",
       description:
-        "Detect and segment road damage from a single photo taken in clear weather. YOLO26n-seg, RDD2022, digital image processing capstone project.",
+        "Detect and segment road damage from a single photo taken in clear weather. YOLO26n-seg, PDD2026, digital image processing capstone project.",
     },
     demo: {
       title: "Interactive detector — RoadLens",
@@ -420,12 +420,12 @@ export const en: Dict = {
     riset: {
       title: "Research — RoadLens",
       description:
-        "Research documentation for clear-weather road damage segmentation: RDD2022 dataset, YOLO26n-seg method, experiment plan, evaluation, and limitations.",
+        "Research documentation for clear-weather road damage segmentation: PDD2026 dataset, YOLO26n-seg method, experiment plan, evaluation, and limitations.",
     },
     dataset: {
       title: "Dataset & curation — RoadLens",
       description:
-        "Clear-weather subset curation from RDD2022 (47,420 images, 6 countries, 4 damage classes), lighting protocol, and planned Indonesian test set.",
+        "PDD2026 dataset (6,332 images at 1024×1024 from Lampung, Indonesia, 5 pixel-level YOLO-Seg polygon classes), clear-weather lighting protocol, and split.",
     },
     metode: {
       title: "Method & architecture — RoadLens",
@@ -440,7 +440,7 @@ export const en: Dict = {
     hasil: {
       title: "Results & evaluation — RoadLens",
       description:
-        "Evaluation scoreboard for road damage segmentation: mAP50, mIoU, latency per image, per-class metrics D00/D10/D20/D40, and honest reading notes.",
+        "Evaluation scoreboard for road damage segmentation: mAP50, mIoU, latency per image, per-class metrics DEP/RUT/UPH/POT/PAT, and honest reading notes.",
     },
     batasan: {
       title: "Limitations & future work — RoadLens",
@@ -541,7 +541,7 @@ export const en: Dict = {
       lightShadow: "Shadow",
       lightVerdict: "Clear · passes",
       segCount: "3 instances",
-      segClasses: "D20 · D40",
+      segClasses: "DEP · POT",
       segConf: "Top confidence 0.93",
       repSeverity: "Severity",
       repWorst: "Severe",
@@ -560,9 +560,9 @@ export const en: Dict = {
     title: "Proof, not claims.",
     body: "Every number on this page has a source. Model scores are read from the evaluation file, not typed in by hand.",
     tiles: {
-      images: "RDD2022 images from six countries",
-      countries: "countries, one curation protocol",
-      classes: "damage classes: D00, D10, D20, D40",
+      images: "PDD2026 images from Lampung, Indonesia",
+      countries: "country of origin (Indonesia)",
+      classes: "deformation classes: DEP, RUT, UPH, POT, PAT",
       experiments: "experiments in sequence",
       models: "model variants compared",
       perPhoto: "photo per detection, no manual pre-processing",
@@ -719,14 +719,14 @@ export const en: Dict = {
     stackTitle: "Stack",
     stack: [
       ["Model", "YOLO26n-seg, instance segmentation"],
-      ["Data", "RDD2022, 47,420 images, 6 countries"],
+      ["Data", "PDD2026, 6,332 images 1024×1024, Lampung (Indonesia)"],
       ["Site", "Next.js 16, TypeScript, plain CSS"],
       ["Inference", "FastAPI + Ultralytics on a GPU service"],
     ],
     timelineTitle: "Stages",
     timeline: [
       ["Data curation", "Clear-weather filtering and splitting by road segment."],
-      ["Pseudo-masks", "Initial masks from SAM2, manually corrected on a gold set."],
+      ["Annotations", "Built-in pixel-level polygons from PDD2026 (CVAT, YOLO-Seg)."],
       ["Training", "Four variants in sequence, one variable per stage."],
       ["Evaluation", "mAP50, mAP50-95, mask IoU, precision, recall, latency."],
       ["Site", "Interface, model integration, and reporting."],

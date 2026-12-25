@@ -26,8 +26,9 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image
 from ultralytics import YOLO  # type: ignore
 
-CLASS_NAMES = {0: "D00", 1: "D10", 2: "D20", 3: "D40"}
-CLASS_WEIGHT = {"D00": 1.0, "D10": 1.1, "D20": 1.6, "D40": 2.2}
+# Skema 5 kelas resmi PDD2026 (urutan ID 0..4 wajib cocok dengan data.yaml)
+CLASS_NAMES = {0: "DEP", 1: "RUT", 2: "UPH", 3: "POT", 4: "PAT"}
+CLASS_WEIGHT = {"DEP": 1.2, "RUT": 1.0, "UPH": 1.3, "POT": 1.6, "PAT": 0.8}
 
 BASELINE_WEIGHTS = os.getenv("BASELINE_WEIGHTS", "runs/E0/weights/best.pt")
 IMPROVED_WEIGHTS = os.getenv("IMPROVED_WEIGHTS", "runs/E3/weights/best.pt")
@@ -64,7 +65,7 @@ def read_light(img: Image.Image) -> dict[str, float | str]:
 
 def compute_severity(cls: str, area_ratio: float) -> str:
     score = area_ratio * CLASS_WEIGHT.get(cls, 1.0)
-    if score >= 0.04 or (cls == "D40" and area_ratio >= 0.015):
+    if score >= 0.04 or (cls == "POT" and area_ratio >= 0.015):
         return "high"
     if score >= 0.012:
         return "mid"

@@ -166,7 +166,7 @@ async function run() {
       variant: "improved",
       photoName: "smoke.webp",
       thumbnail: "/img/newport-whitepit-lane-pot-hole-3.webp",
-      classes: ["D40", "D20"],
+      classes: ["POT", "DEP"],
       instanceCount: 2,
       areaRatio: 0.109,
       worstSeverity: "high",

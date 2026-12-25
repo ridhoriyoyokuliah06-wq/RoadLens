@@ -1,10 +1,11 @@
 import type { DetectionResult, SampleImage } from "./types";
 
 export const CLASS_META = {
-  D00: { color: "#2456d6", id: "Retak memanjang", en: "Longitudinal crack" },
-  D10: { color: "#0f7360", id: "Retak melintang", en: "Transverse crack" },
-  D20: { color: "#a9660f", id: "Retak buaya", en: "Alligator crack" },
-  D40: { color: "#a02c2c", id: "Lubang", en: "Pothole" },
+  DEP: { color: "#2456d6", id: "Ambles (Depression)", en: "Depression" },
+  RUT: { color: "#0f7360", id: "Alur (Rutting)", en: "Rutting" },
+  UPH: { color: "#5c6626", id: "Sungkur (Upheaval)", en: "Upheaval" },
+  POT: { color: "#a02c2c", id: "Lubang (Pothole)", en: "Pothole" },
+  PAT: { color: "#a9660f", id: "Tambalan (Patching)", en: "Patching" },
 } as const;
 
 export const SAMPLES: SampleImage[] = [
@@ -58,7 +59,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
     instances: [
       {
         id: "p1",
-        cls: "D20",
+        cls: "DEP",
         conf: 0.71,
         areaRatio: 0.088,
         bbox: [0.14, 0.28, 0.7, 0.47],
@@ -86,7 +87,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
       },
       {
         id: "p2",
-        cls: "D40",
+        cls: "POT",
         conf: 0.93,
         areaRatio: 0.021,
         bbox: [0.29, 0.38, 0.29, 0.19],
@@ -123,7 +124,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
     instances: [
       {
         id: "a1",
-        cls: "D20",
+        cls: "DEP",
         conf: 0.88,
         areaRatio: 0.31,
         bbox: [0.16, 0.02, 0.68, 0.96],
@@ -157,7 +158,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
       },
       {
         id: "a2",
-        cls: "D00",
+        cls: "RUT",
         conf: 0.64,
         areaRatio: 0.012,
         bbox: [0.58, 0.0, 0.07, 0.62],
@@ -192,7 +193,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
     instances: [
       {
         id: "c1",
-        cls: "D10",
+        cls: "RUT",
         conf: 0.86,
         areaRatio: 0.014,
         bbox: [0.03, 0.0, 0.97, 0.56],
@@ -218,7 +219,7 @@ export const SAMPLE_RESULTS: Record<string, DetectionResult> = {
       },
       {
         id: "c2",
-        cls: "D00",
+        cls: "UPH",
         conf: 0.79,
         areaRatio: 0.009,
         bbox: [0.44, 0.4, 0.23, 0.6],

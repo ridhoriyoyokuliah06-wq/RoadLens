@@ -55,7 +55,7 @@ const id: Galleries = {
   },
   dataset: {
     title: "Contoh kondisi yang dituju",
-    lead: "Empat foto dengan cahaya siang dan permukaan kering — bukan bagian dari RDD2022, melainkan ilustrasi kondisi yang ingin diwakili protokol kurasi.",
+    lead: "Empat foto dengan cahaya siang dan permukaan kering — ilustrasi eksternal kondisi yang ingin diwakili protokol kurasi (bukan potongan PDD2026).",
     items: [
       {
         photo: "pothole3",
@@ -87,19 +87,19 @@ const id: Galleries = {
         photo: "pothole3",
         sample: "pothole",
         title: "Lubang di dalam retak buaya",
-        body: "Dua instance: D40 (0,93) berada di dalam bidang D20 (0,71).",
+        body: "Dua instance contoh: POT (0,93) berada di dalam bidang DEP (0,71).",
       },
       {
         photo: "alligator",
         sample: "alligator",
         title: "Bidang luas dan goresan",
-        body: "D20 (0,88) sebagai poligon, D00 (0,64) sebagai goresan tipis.",
+        body: "DEP (0,88) sebagai poligon, RUT (0,64) sebagai goresan tipis.",
       },
       {
         photo: "crack",
         sample: "crack",
         title: "Dua goresan tipis",
-        body: "D10 (0,86) dan D00 (0,79), disimpan sebagai contoh varian dasar.",
+        body: "RUT (0,86) dan UPH (0,79), disimpan sebagai contoh varian dasar.",
       },
       {
         photo: "carisbrooke",
@@ -142,19 +142,19 @@ const id: Galleries = {
         photo: "pothole3",
         sample: "pothole",
         title: "Lubang di dalam retak buaya",
-        body: "D40 (0,93) berada di dalam bidang D20 (0,71). Area kecil, keparahan tinggi.",
+        body: "POT (0,93) berada di dalam bidang DEP (0,71). Area kecil, keparahan tinggi.",
       },
       {
         photo: "alligator",
         sample: "alligator",
         title: "Bidang retak luas dan retak memanjang",
-        body: "D20 (0,88) menutup sepertiga bidang; D00 (0,64) tipis di sisi kanan.",
+        body: "DEP (0,88) menutup sepertiga bidang; RUT (0,64) tipis di sisi kanan.",
       },
       {
         photo: "crack",
         sample: "crack",
         title: "Dua goresan tipis",
-        body: "D10 (0,86) melintang dan D00 (0,79) memanjang pada aspal kering.",
+        body: "RUT (0,86) dan UPH (0,79) pada aspal kering (contoh tersimpan).",
       },
       {
         photo: "carisbrooke",
@@ -246,7 +246,7 @@ const en: Galleries = {
   },
   dataset: {
     title: "Examples of the target condition",
-    lead: "Four daylight, dry-surface photographs — not part of RDD2022, but illustrations of the condition the curation protocol aims to capture.",
+    lead: "Four daylight, dry-surface photographs — external illustrations of the condition the curation protocol targets (not from PDD2026).",
     items: [
       {
         photo: "pothole3",
@@ -278,19 +278,19 @@ const en: Galleries = {
         photo: "pothole3",
         sample: "pothole",
         title: "Pothole inside alligator cracking",
-        body: "Two instances: D40 (0.93) sits inside the D20 field (0.71).",
+        body: "Two example instances: POT (0.93) sits inside the DEP field (0.71).",
       },
       {
         photo: "alligator",
         sample: "alligator",
         title: "Broad field and a stroke",
-        body: "D20 (0.88) as a polygon, D00 (0.64) as a thin stroke.",
+        body: "DEP (0.88) as a polygon, RUT (0.64) as a thin stroke.",
       },
       {
         photo: "crack",
         sample: "crack",
         title: "Two thin strokes",
-        body: "D10 (0.86) and D00 (0.79), stored as a baseline-variant example.",
+        body: "RUT (0.86) and UPH (0.79), stored as a baseline-variant example.",
       },
       {
         photo: "carisbrooke",
@@ -333,19 +333,19 @@ const en: Galleries = {
         photo: "pothole3",
         sample: "pothole",
         title: "Pothole inside alligator cracking",
-        body: "D40 (0.93) sits inside the D20 field (0.71). Small area, high severity.",
+        body: "POT (0.93) sits inside the DEP field (0.71). Small area, high severity.",
       },
       {
         photo: "alligator",
         sample: "alligator",
         title: "Broad cracked field and a longitudinal crack",
-        body: "D20 (0.88) covers a third of the frame; a thin D00 (0.64) runs down the right.",
+        body: "DEP (0.88) covers a third of the frame; a thin RUT (0.64) runs down the right.",
       },
       {
         photo: "crack",
         sample: "crack",
         title: "Two thin strokes",
-        body: "D10 (0.86) transverse and D00 (0.79) longitudinal on dry asphalt.",
+        body: "RUT (0.86) and UPH (0.79) on dry asphalt (stored example).",
       },
       {
         photo: "carisbrooke",

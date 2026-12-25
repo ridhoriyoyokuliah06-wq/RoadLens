@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_NAME} — Segmentasi Kerusakan Jalan`,
     short_name: SITE_NAME,
     description:
-      "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah (YOLO26n-seg, RDD2022).",
+      "Deteksi dan segmentasi kerusakan jalan dari satu foto pada kondisi cuaca cerah (YOLO26n-seg, PDD2026).",
     start_url: "/id",
     display: "standalone",
     background_color: "#dfdedb",

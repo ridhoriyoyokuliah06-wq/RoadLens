@@ -6,7 +6,7 @@ import type { DamageClass, Detection, DetectionResult, LightReading, Point, Seve
  * pengaman kedua, supaya respons yang rusak tidak pernah merusak tampilan panggung.
  */
 
-const CLASSES = new Set<DamageClass>(["D00", "D10", "D20", "D40"]);
+const CLASSES = new Set<DamageClass>(["DEP", "RUT", "UPH", "POT", "PAT"]);
 const SEVERITIES = new Set<Severity>(["low", "mid", "high"]);
 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);

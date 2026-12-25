@@ -234,15 +234,15 @@ export default async function LandingPage({
               </div>
 
               <div className="tile" data-reveal style={delay(60)}>
-                <b>{n.format(metrics.headline.images ?? 47420)}</b>
+                <b>{n.format(metrics.headline.images ?? 6332)}</b>
                 <span>{d.board.tiles.images}</span>
               </div>
               <div className="tile" data-reveal style={delay(110)}>
-                <b>6</b>
+                <b>1</b>
                 <span>{d.board.tiles.countries}</span>
               </div>
               <div className="tile" data-reveal style={delay(160)}>
-                <b>4</b>
+                <b>5</b>
                 <span>{d.board.tiles.classes}</span>
               </div>
               <div className="tile" data-reveal style={delay(60)}>

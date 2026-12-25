@@ -17,7 +17,7 @@ const MAX_REPORTS = 200;
 const MAX_THUMB_LEN = 320_000; // ~240 KB base64 JPEG data URL
 
 const VALID_STATUS = new Set<ReportStatus>(["new", "verified", "in_progress", "done"]);
-const VALID_CLASSES = new Set<DamageClass>(["D00", "D10", "D20", "D40"]);
+const VALID_CLASSES = new Set<DamageClass>(["DEP", "RUT", "UPH", "POT", "PAT"]);
 const VALID_SEVERITIES = new Set<Severity>(["low", "mid", "high"]);
 
 const cleanStr = (v: unknown, max: number): string =>

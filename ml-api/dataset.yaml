@@ -1,13 +1,15 @@
-# Konfigurasi dataset YOLO-Seg untuk RoadLens (4 kelas kerusakan RDD2022).
-# Sesuaikan `path` ke lokasi folder dataset hasil kurasi + konversi mask.
+# Konfigurasi dataset YOLO-Seg untuk RoadLens — PDD2026 (5 kelas deformasi jalan).
+# Sumber: Mendeley Data DOI 10.17632/fgtjn9kjkd (6.332 citra RGB 1024x1024, Lampung, Indonesia).
+# Sesuaikan `path` ke lokasi ekstraksi dataset (atau pakai data.yaml bawaan PDD2026).
 
-path: ./datasets/roadlens_seg
+path: ./datasets/pdd2026
 train: images/train
 val: images/val
 test: images/test
 
 names:
-  0: D00  # Retak memanjang / Longitudinal crack
-  1: D10  # Retak melintang / Transverse crack
-  2: D20  # Retak buaya / Alligator crack
-  3: D40  # Lubang / Pothole
+  0: Depression   # DEP — Ambles
+  1: Rutting      # RUT — Alur
+  2: Upheaval     # UPH — Sungkur
+  3: Pothole      # POT — Lubang
+  4: Patching     # PAT — Tambalan

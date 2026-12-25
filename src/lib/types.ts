@@ -1,6 +1,7 @@
 export type Locale = "id" | "en";
 
-export type DamageClass = "D00" | "D10" | "D20" | "D40";
+/** Lima kelas deformasi jalan pada dataset PDD2026 (0..4). */
+export type DamageClass = "DEP" | "RUT" | "UPH" | "POT" | "PAT";
 
 export type Point = [number, number];
 

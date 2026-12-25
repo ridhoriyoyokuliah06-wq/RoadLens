@@ -1,5 +1,5 @@
 """
-Penyaring subset cuaca cerah untuk dataset RDD2022.
+Penyaring subset cuaca cerah untuk dataset PDD2026.
 
 Rumus dan ambang mencerminkan pemeriksaan cahaya di peramban (`src/lib/image.ts`):
 - Citra diperkecil ke lebar 96 px (menjaga rasio aspek)
@@ -55,7 +55,7 @@ def analyse_light(
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Saring foto cuaca cerah sesuai protokol RoadLens.")
-    ap.add_argument("--input", required=True, type=Path, help="Folder citra mentah RDD2022")
+    ap.add_argument("--input", required=True, type=Path, help="Folder citra PDD2026 (train/val/test)")
     ap.add_argument("--out", required=True, type=Path, help="Berkas CSV manifest keluaran")
     ap.add_argument("--lum-min", type=float, default=0.55)
     ap.add_argument("--hi-max", type=float, default=0.08)

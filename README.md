@@ -5,7 +5,7 @@ Situs web dwibahasa (Indonesia / English) untuk tugas akhir Pengolahan Citra Dig
 - **Halaman utama** (`/{id|en}`) — penjelasan singkat konsep, contoh interaktif, empat langkah kerja, ringkasan angka, dan ajakan mencoba.
 - **Ruang kerja detektor** (`/{id|en}/demo`) — unggah/ambil foto kamera, baca lokasi GPS (EXIF/browser), lihat mask, kelas, kotak, kekuatan model, perbandingan model dasar vs modifikasi, simpan laporan ke riwayat (`localStorage`), kirim tiket laporan ke `/{id|en}/laporan`, unduh PNG/JSON, cetak laporan 1 halaman A4.
 - **Daftar laporan** (`/{id|en}/laporan`) — tiket laporan tersimpan lokal di `data/reports.json` (`GET/POST /api/reports`, `GET/PATCH/DELETE /api/reports/[id]`), filter & ubah status (`Baru → Diverifikasi → Dikerjakan → Selesai`), tautan peta OpenStreetMap/Google Maps, dan draf siap kirim (`mailto:` / WhatsApp / salin).
-- **Pipeline ML & FastAPI** (`ml-api/`) — skrip kurasi cuaca cerah, templat SAM2, pelatihan eksperimen E0–E3, ekspor `metrics.json`, dan server FastAPI `POST /segment`.
+- **Pipeline ML & FastAPI** (`ml-api/`) — skrip kurasi cuaca cerah **PDD2026**, notebook Google Colab (`train_pdd2026_colab.ipynb`), pelatihan eksperimen E0–E3, ekspor `metrics.json`, dan server FastAPI `POST /segment`.
 - **Riset** (`/{id|en}/riset` + `dataset`, `metode`, `eksperimen`, `hasil`, `batasan`) dan **Tentang** (`/{id|en}/tentang`) — rencana dan dokumentasi penelitian.
 
 ## Status data (penting)
@@ -137,7 +137,7 @@ Server harus mengembalikan JSON dengan bentuk `DetectionResult` (`src/lib/types.
   "instances": [
     {
       "id": "d1",
-      "cls": "D40",
+      "cls": "POT",
       "conf": 0.93,
       "areaRatio": 0.021,
       "bbox": [0.29, 0.38, 0.29, 0.19],
@@ -146,7 +146,7 @@ Server harus mengembalikan JSON dengan bentuk `DetectionResult` (`src/lib/types.
     },
     {
       "id": "d2",
-      "cls": "D10",
+      "cls": "RUT",
       "conf": 0.79,
       "areaRatio": 0.004,
       "bbox": [0.1, 0.2, 0.05, 0.4],
@@ -166,7 +166,7 @@ Server harus mengembalikan JSON dengan bentuk `DetectionResult` (`src/lib/types.
 
 Catatan bentuk:
 
-- `cls`: `D00` (retak memanjang), `D10` (retak melintang), `D20` (retak buaya), `D40` (lubang).
+- `cls` (**PDD2026**): `DEP` (0, Depression/Ambles), `RUT` (1, Rutting/Alur), `UPH` (2, Upheaval/Sungkur), `POT` (3, Pothole/Lubang), `PAT` (4, Patching/Tambalan).
 - `bbox`: `[x, y, w, h]` ternormalisasi 0–1 terhadap lebar/tinggi gambar.
 - `shape.kind`: `"polygon"` (poligon tertutup, minimal 3 titik) atau `"stroke"` (garis retak: `points` + `width` dalam fraksi lebar gambar).
 - `areaRatio`: porsi luas gambar yang tertutup mask (0–1).
@@ -219,7 +219,7 @@ Vercel tanpa GPU tidak bisa menjalankan `ultralytics`/`torch` secara andal (bata
 
 ## Dataset, foto, dan lisensi
 
-- Rencana dataset: **RDD2022** (47.420 citra, 6 negara — Jepang, India, Ceko, Norwegia, Amerika Serikat, Tiongkok; hanya kotak pembatas; tidak ada citra Indonesia). Rincian kurasi dan protokol ada di halaman `/{locale}/riset/dataset`. Set uji lapangan Indonesia (150–300 citra) direncanakan **dikumpulkan dari foto berlisensi terbuka yang sudah tersedia di internet** (mis. Wikimedia Commons dan arsip sejenis), bukan diambil sendiri; lisensi tiap foto dicatat dan set ini tidak pernah dipakai melatih.
+- Dataset pelatihan: **PDD2026** (*Pavement Deformation Dataset 2026*, Mendeley Data DOI `10.17632/fgtjn9kjkd` — 6.332 citra RGB `1024×1024` dari Lampung, Indonesia; split 4.450 train / 1.282 val / 600 test; sudah beranotasi poligon pixel-level YOLO-Seg untuk 5 kelas: `Depression`, `Rutting`, `Upheaval`, `Pothole`, `Patching`). Arsip `*.zip` diabaikan oleh `.gitignore`.
 - Semua foto di situs berasal dari Wikimedia Commons dengan lisensi terbuka; daftar lengkap ada di `public/img/credits.json` dan ditampilkan di footer.
 - **Catatan lisensi**: `public/img/jalan-rusak-berlubang-img20260420173247.jpg` berlisensi **CC BY-SA 4.0** (oleh YT Arty). Saat ini dipakai tanpa modifikasi (hanya pemotongan tampilan lewat CSS). Bila nanti diubah (mis. di-crop permanen, diberi overlay, atau diturunkan), hasil turunannya wajib dibagikan dengan lisensi yang sama dan tetap mencantumkan kredit.
 

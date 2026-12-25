@@ -26,11 +26,17 @@
   --stage-muted: #9d9b92;
   --line: #bdbbb5;
 
-  /* damage classes — functional encoding, not decoration */
-  --d00: #2456d6;
-  --d10: #0f7360;
-  --d20: #a9660f;
-  --d40: #a02c2c;
+  /* PDD2026 pavement deformation classes — functional encoding */
+  --dep: #2456d6;
+  --rut: #0f7360;
+  --uph: #5c6626;
+  --pot: #a02c2c;
+  --pat: #a9660f;
+  /* semantic UI status aliases */
+  --d00: var(--dep);
+  --d10: var(--rut);
+  --d20: var(--pat);
+  --d40: var(--pot);
 
   /* geometry */
   --gutter: clamp(20px, 3.2vw, 40px);

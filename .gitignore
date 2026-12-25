@@ -8,6 +8,7 @@ build
 *.tsbuildinfo
 next-env.d.ts
 .taste-skill/inspect*
+*.zip
 data/reports.json
 data/*.tmp
 ml-api/runs/

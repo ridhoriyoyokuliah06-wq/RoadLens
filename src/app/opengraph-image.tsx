@@ -59,22 +59,25 @@ export default function OpenGraphImage() {
                 display: "flex",
               }}
             >
-              Road damage segmentation in clear weather · YOLO26n-seg · RDD2022
+              Road damage segmentation in clear weather · YOLO26n-seg · PDD2026
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 24, fontSize: 22, color: "#494740", fontWeight: 600 }}>
+          <div style={{ display: "flex", gap: 20, fontSize: 20, color: "#494740", fontWeight: 600 }}>
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 12, height: 12, background: "#2456d6", display: "flex" }} /> D00
+              <span style={{ width: 12, height: 12, background: "#2456d6", display: "flex" }} /> DEP
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 12, height: 12, background: "#0f7360", display: "flex" }} /> D10
+              <span style={{ width: 12, height: 12, background: "#0f7360", display: "flex" }} /> RUT
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 12, height: 12, background: "#a9660f", display: "flex" }} /> D20
+              <span style={{ width: 12, height: 12, background: "#5c6626", display: "flex" }} /> UPH
             </span>
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ width: 12, height: 12, background: "#a02c2c", display: "flex" }} /> D40
+              <span style={{ width: 12, height: 12, background: "#a02c2c", display: "flex" }} /> POT
+            </span>
+            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ width: 12, height: 12, background: "#a9660f", display: "flex" }} /> PAT
             </span>
           </div>
         </div>

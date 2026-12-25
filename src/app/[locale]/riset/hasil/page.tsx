@@ -11,7 +11,7 @@ import { metrics, score, int } from "@/lib/metrics";
 import { CLASS_META } from "@/lib/samples";
 import type { DamageClass } from "@/lib/types";
 
-const CLASSES: DamageClass[] = ["D00", "D10", "D20", "D40"];
+const CLASSES: DamageClass[] = ["DEP", "RUT", "UPH", "POT", "PAT"];
 const delay = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
 export async function generateMetadata({
