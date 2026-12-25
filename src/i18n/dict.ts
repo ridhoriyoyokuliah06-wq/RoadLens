@@ -94,6 +94,11 @@ const id = {
     sub: "Segmentasi instan untuk retak dan lubang jalan pada kondisi cuaca cerah. Satu foto masuk, area kerusakan keluar.",
     primary: "Coba detektor",
     secondary: "Baca metodenya",
+    strip: [
+      { cls: "POT", label: "Lubang aspal", img: "/img/newport-whitepit-lane-pot-hole-3.webp" },
+      { cls: "DEP", label: "Ambles & retak", img: "/img/asphalt-cracks-42291397720.webp" },
+      { cls: "RUT", label: "Alur permukaan", img: "/img/002-damaged-road-surface-background-cracked-asphalt.webp" },
+    ],
     frag: {
       detected: "kerusakan",
       instances: "instance",
@@ -123,6 +128,46 @@ const id = {
     latency: "Latensi",
     open: "Buka ruang kerja lengkap",
     under: "Klik mana pun di panel untuk mengubahnya. Tidak ada tangkapan layar di halaman ini — semua dirender dari data hasil.",
+  },
+
+  classes: {
+    title: "Lima jenis kerusakan jalan",
+    body: "RoadLens dilatih pada dataset PDD2026 dari jalan beraspal di Lampung, Indonesia — sehingga fokus membedakan lima bentuk deformasi permukaan secara piksel demi piksel.",
+    cta: "Uji di detektor",
+    items: [
+      {
+        code: "POT",
+        name: "Lubang (Pothole)",
+        color: "#a02c2c",
+        desc: "Rongga cekung bertepi tajam pada aspal yang paling berisiko bagi ban dan pengendara motor.",
+      },
+      {
+        code: "DEP",
+        name: "Ambles (Depression)",
+        color: "#2456d6",
+        desc: "Penurunan bidang permukaan jalan dibanding area sekitarnya sehingga rawan genangan.",
+      },
+      {
+        code: "RUT",
+        name: "Alur (Rutting)",
+        color: "#0f7360",
+        desc: "Cekungan memanjang di jalur roda akibat beban kendaraan berulang.",
+      },
+      {
+        code: "UPH",
+        name: "Sungkur (Upheaval)",
+        color: "#5c6626",
+        desc: "Bagian perkerasan yang terdorong naik ke atas karena pergeseran lapisan bawah.",
+      },
+      {
+        code: "PAT",
+        name: "Tambalan (Patching)",
+        color: "#a9660f",
+        desc: "Area perbaikan aspal lama yang tekstur dan batasnya berbeda dari permukaan asli.",
+      },
+    ],
+    photoCaption: "Ilustrasi kondisi lapangan: lubang jalan di tepi aspal dengan bayangan tiang.",
+    photoCredit: "Editor5807, CC BY 3.0 · Wikimedia Commons",
   },
 
   steps: {
@@ -494,6 +539,11 @@ export const en: Dict = {
     sub: "Instant segmentation of cracks and potholes in clear weather. One photo in, damaged areas out.",
     primary: "Try the detector",
     secondary: "Read the method",
+    strip: [
+      { cls: "POT", label: "Pothole", img: "/img/newport-whitepit-lane-pot-hole-3.webp" },
+      { cls: "DEP", label: "Depression", img: "/img/asphalt-cracks-42291397720.webp" },
+      { cls: "RUT", label: "Surface rutting", img: "/img/002-damaged-road-surface-background-cracked-asphalt.webp" },
+    ],
     frag: {
       detected: "defects",
       instances: "instances",
@@ -523,6 +573,46 @@ export const en: Dict = {
     latency: "Latency",
     open: "Open the full workspace",
     under: "Every part of this panel is live. Nothing here is a screenshot — it is all rendered from the result data.",
+  },
+
+  classes: {
+    title: "Five types of road damage",
+    body: "RoadLens targets the PDD2026 dataset from asphalt roads in Lampung, Indonesia — built to separate five pavement deformation classes pixel by pixel.",
+    cta: "Try in detector",
+    items: [
+      {
+        code: "POT",
+        name: "Pothole",
+        color: "#a02c2c",
+        desc: "Sharp-edged cavity in the asphalt surface — highest immediate hazard for tyres and motorbikes.",
+      },
+      {
+        code: "DEP",
+        name: "Depression",
+        color: "#2456d6",
+        desc: "Localised sinking below the surrounding road level that traps runoff water.",
+      },
+      {
+        code: "RUT",
+        name: "Rutting",
+        color: "#0f7360",
+        desc: "Longitudinal wheel-path grooves caused by repeated heavy traffic loads.",
+      },
+      {
+        code: "UPH",
+        name: "Upheaval",
+        color: "#5c6626",
+        desc: "Upward bulging of the pavement layer driven by sub-base displacement.",
+      },
+      {
+        code: "PAT",
+        name: "Patching",
+        color: "#a9660f",
+        desc: "Previously repaired asphalt zones with distinct texture and boundary lines.",
+      },
+    ],
+    photoCaption: "Field illustration: kerbside pothole under direct sun with a pole shadow.",
+    photoCredit: "Editor5807, CC BY 3.0 · Wikimedia Commons",
   },
 
   steps: {

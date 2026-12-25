@@ -12,11 +12,74 @@
 
 .hero__left {
   background: var(--bg);
-  padding: clamp(96px, 12vh, 132px) var(--gutter) clamp(40px, 5vh, 64px);
+  padding: clamp(104px, 12vh, 132px) var(--gutter) clamp(36px, 5vh, 52px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 26px;
+  gap: clamp(28px, 4vw, 44px);
+}
+
+/* strip 3 foto nyata kerusakan jalan di sisi kiri hero — langsung jelas identitas RoadLens */
+.hero__strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 560px;
+}
+
+.hero__thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--stage);
+  aspect-ratio: 4 / 3;
+  transition: transform 0.28s var(--ease);
+}
+
+.hero__thumb:hover {
+  transform: translateY(-3px);
+}
+
+.hero__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease);
+}
+
+.hero__thumb:hover img {
+  transform: scale(1.06);
+}
+
+.hero__thumbtag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  background: rgba(24, 23, 18, 0.84);
+  color: #f4f3ef;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.hero__thumbtag i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  display: block;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .hero__title {
@@ -830,6 +893,125 @@
   color: var(--muted);
   margin-top: 4px;
   font-family: var(--font-display), sans-serif;
+}
+
+/* ---------- 5 kelas deformasi jalan (PDD2026) ---------------------------- */
+.classes-band {
+  background: var(--paper);
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.classes-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+
+.classes__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.classes__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease);
+}
+
+.classes__media:hover img {
+  transform: scale(1.03);
+}
+
+.classes__cap {
+  padding: 12px 14px;
+  background: var(--stage);
+  color: #e6e4dd;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  display: grid;
+  gap: 2px;
+}
+
+.classes__cap span {
+  color: #a9a79e;
+}
+
+.classes__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.classes__item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  background: var(--bg);
+  transition: transform 0.25s var(--ease), background 0.2s;
+}
+
+.classes__item:hover {
+  transform: translateX(6px);
+  background: #d5d4cf;
+}
+
+.classes__bar {
+  display: block;
+  height: 100%;
+}
+
+.classes__body {
+  padding: 14px 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.classes__top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display), sans-serif;
+}
+
+.classes__top b {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.classes__top strong {
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.classes__body p {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 56ch;
+}
+
+@media (max-width: 960px) {
+  .classes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero__thumb:nth-child(3) {
+    display: none;
+  }
 }
 
 /* transisi halus pada overlay mask segmentasi */

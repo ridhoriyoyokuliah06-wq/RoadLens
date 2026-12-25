@@ -62,24 +62,42 @@ export default async function LandingPage({
         {/* ================= hero ================= */}
         <section className="hero">
           <div className="hero__left">
-            <h1 className="hero__title" data-reveal>
-              <span className="mask-line">
-                <span style={delay(60)}>{d.hero.titleA}</span>
-              </span>
-              <span className="mask-line">
-                <span style={delay(180)}>{d.hero.titleB}</span>
-              </span>
-            </h1>
-            <p className="hero__sub" data-reveal style={delay(430)}>
-              {d.hero.sub}
-            </p>
-            <div className="hero__actions" data-reveal style={delay(530)}>
-              <Link className="btn" href={`${base}/demo`}>
-                {d.hero.primary}
-              </Link>
-              <Link className="tlink" href={`${base}/riset/metode`}>
-                {d.hero.secondary} <span aria-hidden="true">→</span>
-              </Link>
+            <div className="hero__copy">
+              <h1 className="hero__title" data-reveal>
+                <span className="mask-line">
+                  <span style={delay(40)}>{d.hero.titleA}</span>
+                </span>
+                <span className="mask-line">
+                  <span style={delay(120)}>{d.hero.titleB}</span>
+                </span>
+              </h1>
+              <p className="hero__sub" data-reveal style={delay(180)}>
+                {d.hero.sub}
+              </p>
+              <div className="hero__actions" data-reveal style={delay(240)}>
+                <Link className="btn" href={`${base}/demo`}>
+                  {d.hero.primary}
+                </Link>
+                <Link className="tlink" href={`${base}/riset/metode`}>
+                  {d.hero.secondary} <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="hero__strip" data-reveal style={delay(320)}>
+              {d.hero.strip.map((item) => {
+                const color =
+                  item.cls === "POT" ? "#a02c2c" : item.cls === "DEP" ? "#2456d6" : "#0f7360";
+                return (
+                  <Link key={item.cls} href={`${base}/demo`} className="hero__thumb">
+                    <img src={item.img} width={1024} height={768} alt={item.label} />
+                    <span className="hero__thumbtag">
+                      <i style={{ background: color }} aria-hidden="true" />
+                      {item.label}
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
@@ -120,6 +138,54 @@ export default async function LandingPage({
             <p className="underpanel" data-reveal style={delay(180)}>
               {d.showcase.under}
             </p>
+          </div>
+        </section>
+
+        {/* ================= 5 kelas deformasi PDD2026 ================= */}
+        <section className="classes-band" aria-labelledby="classes-title">
+          <div className="shell">
+            <div className="sechead" data-reveal>
+              <h2 id="classes-title">{d.classes.title}</h2>
+              <p>{d.classes.body}</p>
+            </div>
+
+            <div className="classes-grid">
+              <figure className="classes__media" data-reveal style={delay(80)}>
+                <img
+                  src="/img/newport-whitepit-lane-pot-hole.webp"
+                  width={1024}
+                  height={768}
+                  alt={d.classes.photoCaption}
+                  loading="lazy"
+                />
+                <figcaption className="classes__cap">
+                  <strong>{d.classes.photoCaption}</strong>
+                  <span>{d.classes.photoCredit}</span>
+                </figcaption>
+              </figure>
+
+              <div>
+                <ul className="classes__list">
+                  {d.classes.items.map((it, i) => (
+                    <li className="classes__item" key={it.code} data-reveal style={delay(60 + i * 55)}>
+                      <span className="classes__bar" style={{ background: it.color }} aria-hidden="true" />
+                      <div className="classes__body">
+                        <div className="classes__top">
+                          <b style={{ color: it.color }}>{it.code}</b>
+                          <strong>{it.name}</strong>
+                        </div>
+                        <p>{it.desc}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <div style={{ marginTop: 22 }} data-reveal>
+                  <Link className="btn" href={`${base}/demo`}>
+                    {d.classes.cta} <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
