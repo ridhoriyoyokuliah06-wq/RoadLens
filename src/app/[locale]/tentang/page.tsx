@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
-import { CONTACT_EMAIL } from "@/lib/site";
+import {
+  AUTHORITY_EMAIL,
+  AUTHORITY_NAME,
+  AUTHORITY_NATIONAL_EMAIL,
+  AUTHORITY_WA,
+  CONTACT_EMAIL,
+  OWNER,
+} from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -97,13 +104,51 @@ export default async function AboutPage({
             <aside className="research__aside" data-reveal style={delay(120)}>
               <div className="statusline">
                 <span className="dot" style={{ background: "var(--d10)" }} />
-                <b>{locale === "id" ? "Identitas" : "Identity"}</b>
+                <b>{locale === "id" ? "Identitas tim" : "Team identity"}</b>
               </div>
-              <p style={{ color: "var(--muted)", lineHeight: 1.5, fontFamily: "var(--font-display), sans-serif" }}>
-                {locale === "id"
-                  ? "Nama penulis, pembimbing, dan institusi dicantumkan pada poster dan lembar pengesahan tugas akhir. Ganti teks ini di berkas kamus sebelum sidang."
-                  : "Author, supervisor, and institution belong on the poster and the thesis approval sheet. Replace this text in the dictionary file before the defence."}
-              </p>
+              <dl>
+                <div>
+                  <dt>{locale === "id" ? "Tim penulis" : "Author team"}</dt>
+                  <dd>{OWNER.author}</dd>
+                </div>
+                <div>
+                  <dt>{locale === "id" ? "Dosen pembimbing" : "Supervisor"}</dt>
+                  <dd>{OWNER.supervisor}</dd>
+                </div>
+                <div>
+                  <dt>{locale === "id" ? "Institusi" : "Institution"}</dt>
+                  <dd>
+                    {OWNER.institution}
+                    <br />
+                    {OWNER.faculty} · {OWNER.program}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{locale === "id" ? "Surel kontak" : "Contact email"}</dt>
+                  <dd>
+                    <a href={`mailto:${CONTACT_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 2 }}>
+                      {CONTACT_EMAIL}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{locale === "id" ? "Rujukan laporan (Lampung)" : "Reporting authority (Lampung)"}</dt>
+                  <dd>
+                    {AUTHORITY_NAME}
+                    <br />
+                    <a href={`mailto:${AUTHORITY_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 2 }}>
+                      {AUTHORITY_EMAIL}
+                    </a>
+                    <br />
+                    WA Pemprov: <a href={`https://wa.me/${AUTHORITY_WA}`} target="_blank" rel="noreferrer noopener" style={{ textDecoration: "underline", textUnderlineOffset: 2 }}>08117905000</a>
+                    <br />
+                    {locale === "id" ? "Jalan nasional (BPJN): " : "National roads (BPJN): "}
+                    <a href={`mailto:${AUTHORITY_NATIONAL_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 2 }}>
+                      {AUTHORITY_NATIONAL_EMAIL}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
             </aside>
           </div>
         </div>

@@ -224,8 +224,8 @@ const id = {
     p3: "Angka di situs ini tidak saya karang. Selama model belum selesai dilatih, papan skor menampilkan tanda hubung, bukan tebakan.",
     p4: "Pertanyaan yang paling sering muncul: apakah ini menggantikan inspeksi manual? Tidak. Keluaran sistem adalah identifikasi awal — penanda lokasi yang perlu diperiksa manusia, bukan keputusan akhir.",
     p5: "Kalau Anda menemukan foto jalan yang menarik, coba di halaman detektor. Kegagalannya sama informatifnya dengan keberhasilannya.",
-    sign: "RoadLens",
-    role: "Tugas akhir Pengolahan Citra Digital",
+    sign: "RoadTeam",
+    role: "Universitas Teknokrat Indonesia · Informatika — Pembimbing: Ridwan Mahenra, S.Kom., M.C.S (AI)",
   },
 
   closing: {
@@ -382,7 +382,7 @@ const id = {
       "Untuk pertanyaan metodologi, permintaan dataset, atau kerja sama pengujian lapangan.",
     contactAction: "Kirim surel",
     citeTitle: "Sitasi",
-    citeBody: "RoadLens: Segmentasi Kerusakan Jalan pada Kondisi Cuaca Cerah. Tugas akhir, 2026.",
+    citeBody: "RoadTeam (2026). RoadLens: Segmentasi Kerusakan Jalan pada Kondisi Cuaca Cerah. Fakultas Teknik Ilmu Komputer — Informatika, Universitas Teknokrat Indonesia.",
   },
 
   report: {
@@ -390,7 +390,7 @@ const id = {
     exifFound: "Lokasi GPS terbaca dari foto",
     formTitle: "Laporkan kerusakan ini",
     formLead:
-      "Simpan hasil analisis beserta lokasi jalan sebagai tiket laporan, lalu kirim drafnya ke pengelola jalan (Dinas PUPR / Bina Marga).",
+      "Simpan hasil analisis beserta lokasi jalan sebagai tiket laporan, lalu kirim drafnya ke Dinas BMBK Provinsi Lampung (dinasbmbk@lampungprov.go.id / WA Pemprov 08117905000).",
     addressLabel: "Alamat atau patokan jalan",
     addressPlaceholder: "Mis. Jl. Diponegoro depan gedung utama, Bandung",
     latLabel: "Lintang (lat)",
@@ -669,8 +669,8 @@ export const en: Dict = {
     p3: "The numbers on this site are not made up. While the model is still being trained, the scoreboard shows a dash, not a guess.",
     p4: "The question I get most: does this replace manual inspection? No. The output is an early identification — a marker of where a person should look, not a final decision.",
     p5: "If you find an interesting road photo, try it on the detector page. Its failures are as informative as its successes.",
-    sign: "RoadLens",
-    role: "Digital image processing capstone project",
+    sign: "RoadTeam",
+    role: "Universitas Teknokrat Indonesia · Informatics — Supervisor: Ridwan Mahenra, S.Kom., M.C.S (AI)",
   },
 
   closing: {
@@ -826,7 +826,7 @@ export const en: Dict = {
       "For questions about the method, dataset requests, or field testing collaboration.",
     contactAction: "Send an email",
     citeTitle: "Cite this",
-    citeBody: "RoadLens: Road Damage Segmentation in Clear Weather. Capstone project, 2026.",
+    citeBody: "RoadTeam (2026). RoadLens: Road Damage Segmentation in Clear Weather. Faculty of Engineering and Computer Science — Informatics, Universitas Teknokrat Indonesia.",
   },
 
   report: {
@@ -834,7 +834,7 @@ export const en: Dict = {
     exifFound: "GPS location read from photo",
     formTitle: "Report this damage",
     formLead:
-      "Save this detection result with the road location as a report ticket, then forward a formatted draft to the road authority.",
+      "Save this detection result with the road location as a report ticket, then forward a formatted draft to Dinas BMBK Provinsi Lampung (dinasbmbk@lampungprov.go.id / WA 08117905000).",
     addressLabel: "Road address or landmark",
     addressPlaceholder: "E.g. Main Street near the north gate",
     latLabel: "Latitude",

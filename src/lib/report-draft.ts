@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { CLASS_META } from "./samples";
-import { AUTHORITY_EMAIL } from "./site";
+import { AUTHORITY_EMAIL, AUTHORITY_NAME, AUTHORITY_WA } from "./site";
 import type { DamageClass, ReportStatus, RoadReport, Severity } from "./types";
 import { pct, verdictLabel } from "./ui";
 
@@ -58,7 +58,7 @@ export function formatReportDraft(
   const lines =
     locale === "id"
       ? [
-          "Yth. Pengelola Jalan / Dinas PUPR / Bina Marga,",
+          `Yth. ${AUTHORITY_NAME},`,
           "",
           "Berikut laporan awal kerusakan jalan dari sistem RoadLens:",
           `- Nomor tiket: ${r.id}`,
@@ -99,6 +99,6 @@ export function formatReportDraft(
     subject,
     body,
     mailto: `mailto:${AUTHORITY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${subject}\n\n${body}`)}`,
+    whatsapp: `https://wa.me/${AUTHORITY_WA}?text=${encodeURIComponent(`${subject}\n\n${body}`)}`,
   };
 }

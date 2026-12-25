@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
+import { CONTACT_EMAIL, OWNER } from "@/lib/site";
 
 /** Every photograph used on the site, with the author and licence recorded in public/img/credits.json. */
 const PHOTOS = [
@@ -106,6 +107,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div>
             <h4>{d.contactTitle}</h4>
             <p>{d.contact}</p>
+            <p style={{ marginTop: 10, color: "#e6e4dd" }}>
+              {OWNER.author} · {OWNER.institution}
+              <br />
+              <a href={`mailto:${CONTACT_EMAIL}`} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
         </div>
 

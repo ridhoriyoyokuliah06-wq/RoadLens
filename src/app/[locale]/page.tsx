@@ -13,6 +13,7 @@ import { ClosingCta } from "@/components/closing-cta";
 import { MaskLayer } from "@/components/mask-layer";
 import { SAMPLE_RESULTS } from "@/lib/samples";
 import { metrics, score } from "@/lib/metrics";
+import { OWNER } from "@/lib/site";
 import { nf } from "@/lib/ui";
 
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
@@ -363,7 +364,7 @@ export default async function LandingPage({
           <div className="shell">
             <div className="letter" data-reveal>
               <div className="letter__avatar" aria-hidden="true">
-                RL
+                {OWNER.initials}
               </div>
               <p>{d.letter.p1}</p>
               <p>{d.letter.p2}</p>
