@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ResearchNav } from "@/components/research-nav";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { Aurora } from "@/components/aurora";
 
 export async function generateMetadata({
   params,
@@ -38,6 +39,7 @@ export default async function ResearchHub({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{r.title}</h1>
             <p data-reveal>{r.lede}</p>
           </div>
@@ -51,7 +53,15 @@ export default async function ResearchHub({
 
           <div className="hub" style={{ marginTop: 32 }}>
             {r.cards.map((c, i) => (
-              <Link key={c.href} href={`${base}${c.href}`} className="hubcard" data-reveal style={{ ["--delay" as string]: `${i * 60}ms` }}>
+              <Link
+                key={c.href}
+                href={`${base}${c.href}`}
+                className="hubcard"
+                data-reveal
+                data-tilt="5"
+                data-spot
+                style={{ ["--delay" as string]: `${i * 60}ms` }}
+              >
                 <h3>{c.title}</h3>
                 <p>{c.blurb}</p>
                 <span className="hubcard__meta">{c.meta}</span>

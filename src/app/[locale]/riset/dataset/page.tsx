@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ResearchNav } from "@/components/research-nav";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { Aurora } from "@/components/aurora";
 
 export async function generateMetadata({
   params,
@@ -33,6 +34,7 @@ export default async function DatasetPage({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{r.title}</h1>
             <p data-reveal>{r.lede}</p>
           </div>
@@ -43,7 +45,7 @@ export default async function DatasetPage({
             <article className="prose">
               <div className="metrics" data-reveal>
                 {r.facts.map((f) => (
-                  <div className="metric" key={f.l}>
+                  <div className="metric" key={f.l} data-tilt="6" data-spot>
                     <b>{f.v}</b>
                     <span>{f.l}</span>
                   </div>

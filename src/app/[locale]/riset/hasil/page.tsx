@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ResearchNav } from "@/components/research-nav";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { Aurora } from "@/components/aurora";
 import { metrics, score, int } from "@/lib/metrics";
 import { CLASS_META } from "@/lib/samples";
 import type { DamageClass } from "@/lib/types";
@@ -40,6 +41,7 @@ export default async function ResultsPage({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{r.title}</h1>
             <p data-reveal>{r.lede}</p>
           </div>
@@ -49,19 +51,19 @@ export default async function ResultsPage({
           <div className="research">
             <article className="prose">
               <div className="metrics" data-reveal>
-                <div className="metric metric--accent">
+                <div className="metric metric--accent" data-tilt="6" data-tilt-tone="dark">
                   <b>{score(h.map50)}</b>
                   <span>mAP50 (mask)</span>
                 </div>
-                <div className="metric">
+                <div className="metric" data-tilt="6" data-spot>
                   <b>{score(h.miou)}</b>
                   <span>mIoU (mask)</span>
                 </div>
-                <div className="metric">
+                <div className="metric" data-tilt="6" data-spot>
                   <b>{h.latency === null ? "—" : `${score(h.latency, 0)} ms`}</b>
                   <span>{locale === "id" ? "Latensi per citra" : "Latency per image"}</span>
                 </div>
-                <div className="metric">
+                <div className="metric" data-tilt="6" data-spot>
                   <b>{int(h.images)}</b>
                   <span>{locale === "id" ? "Citra pada dataset" : "Images in the dataset"}</span>
                 </div>

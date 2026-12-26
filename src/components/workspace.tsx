@@ -635,6 +635,8 @@ export function Workspace({
                 key={s.id}
                 type="button"
                 data-on={source?.kind === "sample" && source.id === s.id}
+                data-tilt="7"
+                data-tilt-tone="dark"
                 onClick={() => pickSample(s.id)}
                 title={s.caption}
               >
@@ -884,19 +886,19 @@ export function Workspace({
         {hasResult && displayed && (
           <>
             <div className="summary" aria-live="polite" data-ui>
-              <div data-reveal style={rv(0)}>
+              <div data-reveal data-tilt="5" data-spot style={rv(0)}>
                 <b>{pct(sum.area, 1, locale)}</b>
                 <span>{extra.summaryArea}</span>
               </div>
-              <div data-reveal style={rv(70)}>
+              <div data-reveal data-tilt="5" data-spot style={rv(70)}>
                 <b>{sum.count}</b>
                 <span>{t.summaryInstances}</span>
               </div>
-              <div data-reveal style={rv(140)}>
+              <div data-reveal data-tilt="5" data-spot style={rv(140)}>
                 <b>{sum.worst ? verdictLabel(sum.worst, locale) : "—"}</b>
                 <span>{extra.summaryStatus}</span>
               </div>
-              <div data-reveal style={rv(210)}>
+              <div data-reveal data-tilt="5" data-spot style={rv(210)}>
                 <b>{displayed.meta.ms} ms</b>
                 <span>{t.summaryTime}</span>
               </div>

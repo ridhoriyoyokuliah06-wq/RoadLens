@@ -16,7 +16,7 @@ export function HeroFragment({ locale, t }: { locale: Locale; t: Dict["hero"]["f
   const classes = new Set(shown.map((d) => d.cls)).size;
 
   return (
-    <div className="frag" data-ui>
+    <div className="frag" data-ui data-tilt="3.5" data-tilt-tone="dark" data-tilt-scale="sm">
       <div className="frag__stage">
         <img
           src={sample.image}

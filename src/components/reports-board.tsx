@@ -95,19 +95,19 @@ export function ReportsBoard({
   return (
     <div className="rboard" data-ui>
       <div className="summary rboard__stats">
-        <div data-reveal style={rv(0)}>
+        <div data-reveal data-tilt="5" data-spot style={rv(0)}>
           <b>{counts.total}</b>
           <span>{t.statTotal}</span>
         </div>
-        <div data-reveal style={rv(60)}>
+        <div data-reveal data-tilt="5" data-spot style={rv(60)}>
           <b>{counts.new}</b>
           <span>{t.statNew}</span>
         </div>
-        <div data-reveal style={rv(120)}>
+        <div data-reveal data-tilt="5" data-spot style={rv(120)}>
           <b>{counts.in_progress}</b>
           <span>{t.statProgress}</span>
         </div>
-        <div data-reveal style={rv(180)}>
+        <div data-reveal data-tilt="5" data-spot style={rv(180)}>
           <b>{counts.done}</b>
           <span>{t.statDone}</span>
         </div>
@@ -150,7 +150,7 @@ export function ReportsBoard({
             const draft = formatReportDraft(r, locale);
             const maps = mapLinks(r.location.lat, r.location.lng);
             return (
-              <li key={r.id} className="rrow">
+              <li key={r.id} className="rrow" data-tilt="2.5" data-tilt-scale="sm" data-spot>
                 <div className="rrow__media">
                   {r.thumbnail ? (
                     <img src={r.thumbnail} alt={r.location.address || r.photoName} width={240} height={180} />

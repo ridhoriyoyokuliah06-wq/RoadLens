@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ReportsBoard } from "@/components/reports-board";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { Aurora } from "@/components/aurora";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,7 @@ export default async function ReportsPage({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{d.report.pageTitle}</h1>
             <p data-reveal>{d.report.pageLede}</p>
           </div>

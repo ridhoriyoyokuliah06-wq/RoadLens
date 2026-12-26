@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { Locale } from "@/i18n/config";
 import type { Dict } from "@/i18n/dict";
 import { isAcceptableFile, prepareFile } from "@/lib/image";
+import { Aurora } from "@/components/aurora";
 
 const KEY = "roadlens:pending";
 
@@ -61,8 +62,11 @@ export function ClosingCta({ locale, t }: { locale: Locale; t: Dict["closing"] }
         alt=""
         aria-hidden="true"
         loading="lazy"
+        data-parallax="0.22"
+        data-parallax-max="46"
       />
       <div className="closing__scrim" aria-hidden="true" />
+      <Aurora tone="dark" />
       <div className="shell">
         <p className="closing__sentence">
           <span>{t.before}</span>

@@ -6,6 +6,7 @@ import { isLocale, locales } from "@/i18n/config";
 import { getDict } from "@/i18n/dict";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { RevealObserver } from "@/components/reveal-observer";
+import { MotionFx } from "@/components/motion-fx";
 
 const display = Libre_Franklin({
   subsets: ["latin"],
@@ -121,6 +122,7 @@ export default async function LocaleLayout({
         </a>
         {children}
         <RevealObserver />
+        <MotionFx />
       </body>
     </html>
   );

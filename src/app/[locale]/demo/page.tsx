@@ -5,6 +5,7 @@ import { getDict } from "@/i18n/dict";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Workspace } from "@/components/workspace";
+import { Aurora } from "@/components/aurora";
 import { isModelLive } from "@/lib/model";
 import { pageMetadata } from "@/lib/seo";
 
@@ -40,6 +41,7 @@ export default async function DemoPage({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{d.demo.title}</h1>
             <p data-reveal>{d.demo.lede}</p>
           </div>

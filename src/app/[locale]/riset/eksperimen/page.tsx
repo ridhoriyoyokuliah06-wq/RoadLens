@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ResearchNav } from "@/components/research-nav";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { Aurora } from "@/components/aurora";
 import { metrics, score } from "@/lib/metrics";
 
 export async function generateMetadata({
@@ -35,6 +36,7 @@ export default async function ExperimentsPage({
       <main id="konten" tabIndex={-1}>
         <div className="shell">
           <div className="pagehead">
+            <Aurora tone="subtle" parallax={false} />
             <h1 data-reveal>{r.title}</h1>
             <p data-reveal>{r.lede}</p>
           </div>

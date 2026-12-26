@@ -11,12 +11,20 @@
 }
 
 .hero__left {
+  position: relative;
+  overflow: hidden;
   background: var(--bg);
   padding: clamp(104px, 12vh, 132px) var(--gutter) clamp(36px, 5vh, 52px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: clamp(28px, 4vw, 44px);
+}
+
+.hero__copy,
+.hero__strip {
+  position: relative;
+  z-index: 1;
 }
 
 /* strip 3 foto nyata kerusakan jalan di sisi kiri hero — langsung jelas identitas RoadLens */
@@ -33,11 +41,6 @@
   overflow: hidden;
   background: var(--stage);
   aspect-ratio: 4 / 3;
-  transition: transform 0.28s var(--ease);
-}
-
-.hero__thumb:hover {
-  transform: translateY(-3px);
 }
 
 .hero__thumb img {
@@ -45,11 +48,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.55s var(--ease);
 }
 
 .hero__thumb:hover img {
-  transform: scale(1.06);
+  transform: scale(1.075);
 }
 
 .hero__thumbtag {
@@ -61,12 +64,18 @@
   align-items: center;
   gap: 6px;
   padding: 5px 7px;
-  background: rgba(24, 23, 18, 0.84);
+  background: rgba(24, 23, 18, 0.86);
   color: #f4f3ef;
   font-family: var(--font-display), sans-serif;
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.1;
+  transition: background 0.2s, padding-left 0.24s var(--ease);
+}
+
+.hero__thumb:hover .hero__thumbtag {
+  background: rgba(24, 23, 18, 0.94);
+  padding-left: 10px;
 }
 
 .hero__thumbtag i {
@@ -74,6 +83,11 @@
   height: 8px;
   flex: none;
   display: block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero__thumb:hover .hero__thumbtag i {
+  transform: scale(1.3);
 }
 
 .hero__copy {
@@ -110,12 +124,13 @@
   overflow: hidden;
 }
 
-/* latar foto aspal nyata + scrim gelap datar + gerak Ken Burns halus */
+/* latar foto aspal nyata + scrim gelap datar + gerak Ken Burns halus + ruang parallax */
 .hero__bg {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -10%;
+  width: 120%;
+  max-width: none;
+  height: 120%;
   object-fit: cover;
   opacity: 0.36;
   filter: grayscale(0.35) contrast(1.08);
@@ -130,6 +145,10 @@
   background: rgba(24, 23, 18, 0.72);
   pointer-events: none;
   z-index: 0;
+}
+
+.hero__right .aurora {
+  z-index: 1;
 }
 
 @keyframes road-drift {
@@ -153,7 +172,7 @@
   justify-content: space-between;
   gap: 28px;
   padding-block: 14px;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   overflow: hidden;
 }
@@ -197,7 +216,9 @@
   color: var(--stage-ink);
   font-family: var(--font-display), sans-serif;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(233, 232, 228, 0.1);
   animation: frag-enter 0.85s var(--ease) 0.14s both;
 }
 
@@ -378,11 +399,17 @@
   margin-top: -5.5px;
   background: var(--accent);
   border-radius: 50%;
-  transition: transform 0.15s;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s var(--ease);
 }
 
 .range:hover::-webkit-slider-thumb {
-  transform: scale(1.18);
+  transform: scale(1.24);
+  box-shadow: 0 0 0 5px rgba(36, 86, 214, 0.24);
+}
+
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 8px rgba(36, 86, 214, 0.3);
 }
 
 .range::-moz-range-track {
@@ -396,6 +423,12 @@
   border: 0;
   background: var(--accent);
   border-radius: 50%;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s var(--ease);
+}
+
+.range:hover::-moz-range-thumb {
+  transform: scale(1.24);
+  box-shadow: 0 0 0 5px rgba(36, 86, 214, 0.24);
 }
 
 .range:focus-visible {
@@ -417,7 +450,17 @@
   color: var(--stage-muted);
   transition:
     background 0.18s,
-    color 0.18s;
+    color 0.18s,
+    transform 0.16s var(--ease);
+}
+
+.seg button:hover:not([data-on="true"]) {
+  color: #e6e4dd;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.seg button:active {
+  transform: scale(0.95);
 }
 
 .seg button[data-on="true"] {
@@ -444,9 +487,16 @@
 
 /* ---------- showcase band (panggung gelap penuh untuk kontras dramatis) -- */
 .showcase-band {
+  position: relative;
+  overflow: hidden;
   background: var(--stage);
   color: var(--stage-ink);
   padding-block: clamp(72px, 9vw, 132px);
+}
+
+.showcase-band > .shell {
+  position: relative;
+  z-index: 1;
 }
 
 .showcase-band .sechead h2 {
@@ -560,11 +610,20 @@
   font-family: var(--font-display), sans-serif;
   font-size: 13px;
   color: var(--stage-muted);
-  transition: background 0.16s, color 0.16s;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    padding-left 0.22s var(--ease),
+    transform 0.16s var(--ease);
 }
 
 .classbtn:hover {
   background: #2a2922;
+  padding-left: 11px;
+}
+
+.classbtn:active {
+  transform: scale(0.985);
 }
 
 .classbtn[data-on="true"] {
@@ -577,6 +636,11 @@
   height: 10px;
   display: block;
   flex: none;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.classbtn:hover i {
+  transform: scale(1.3);
 }
 
 .classbtn b {
@@ -650,12 +714,7 @@
   margin-block: 38% 24px;
   background: #f4f3ef;
   color: var(--ink);
-  transition: transform 0.18s var(--ease);
-  will-change: transform;
-}
-
-.step:hover .step__card {
-  transform: translateY(-6px);
+  overflow: hidden;
 }
 
 .step__card img {
@@ -754,11 +813,14 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  transition: background 0.22s;
+  overflow: hidden;
+  border-top: 3px solid transparent;
+  transition: background 0.22s, border-color 0.24s var(--ease);
 }
 
 .tile:hover {
   background: #c9c8c3;
+  border-top-color: var(--accent);
 }
 
 .tile--head {
@@ -766,10 +828,12 @@
   background: var(--accent);
   color: #fff;
   justify-content: flex-start;
+  border-top-color: transparent;
 }
 
 .tile--head:hover {
   background: var(--accent);
+  border-top-color: transparent;
 }
 
 .tile--head h2 {
@@ -859,6 +923,12 @@
   font-size: 0.8125rem;
   letter-spacing: 0.01em;
   margin-bottom: 28px;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
+}
+
+.letter__avatar:hover {
+  transform: rotate(-8deg) scale(1.1);
+  background: var(--accent);
 }
 
 .letter p {
@@ -897,8 +967,15 @@
 
 /* ---------- 5 kelas deformasi jalan (PDD2026) ---------------------------- */
 .classes-band {
+  position: relative;
+  overflow: hidden;
   background: var(--paper);
   padding-block: clamp(72px, 9vw, 128px);
+}
+
+.classes-band > .shell {
+  position: relative;
+  z-index: 1;
 }
 
 .classes-grid {
@@ -914,17 +991,23 @@
   background: var(--stage);
 }
 
+.classes__imgwrap {
+  overflow: hidden;
+  background: var(--stage);
+}
+
 .classes__media img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s var(--ease);
+  transform: scale(1.12);
+  transition: transform 0.65s var(--ease);
 }
 
 .classes__media:hover img {
-  transform: scale(1.03);
+  transform: scale(1.16);
 }
 
 .classes__cap {
@@ -953,17 +1036,23 @@
   display: grid;
   grid-template-columns: 8px minmax(0, 1fr);
   background: var(--bg);
-  transition: transform 0.25s var(--ease), background 0.2s;
+  transition: transform 0.28s var(--ease), background 0.22s;
 }
 
 .classes__item:hover {
-  transform: translateX(6px);
+  transform: translateX(7px);
   background: #d5d4cf;
 }
 
 .classes__bar {
   display: block;
   height: 100%;
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+
+.classes__item:hover .classes__bar {
+  transform: scaleX(1.6);
 }
 
 .classes__body {
@@ -1034,14 +1123,6 @@
   animation: cv-sweep 4.8s var(--ease) infinite;
 }
 
-.step__card {
-  transition: transform 0.32s var(--ease);
-}
-
-.step__card:hover {
-  transform: translateY(-4px);
-}
-
 .step__card img {
   transition: transform 0.55s var(--ease);
 }
@@ -1061,9 +1142,10 @@
 
 .closing__bg {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -10%;
+  width: 120%;
+  max-width: none;
+  height: 120%;
   object-fit: cover;
   opacity: 0.34;
   filter: grayscale(0.45) contrast(1.1);
@@ -1080,9 +1162,13 @@
   z-index: 0;
 }
 
+.closing .aurora {
+  z-index: 1;
+}
+
 .closing .shell {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .closing__sentence {
@@ -1108,18 +1194,29 @@
   padding: 0 0.5em;
   background: #35332b;
   color: #b9b7ae;
+  border-bottom: 3px solid transparent;
   font-size: 1.5rem;
   letter-spacing: -0.01em;
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
   text-align: center;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.24s var(--ease),
+    transform 0.24s var(--ease);
 }
 
 .dropword:hover {
   background: #413e34;
   color: #e6e4dd;
+  border-bottom-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.dropword:active {
+  transform: scale(0.97);
 }
 
 .dropword input {
@@ -1131,9 +1228,12 @@
 
 .dropword--filled {
   color: #e6e4dd;
+  border-bottom-color: var(--accent);
 }
 
 .closing__go {
+  position: relative;
+  overflow: hidden;
   font-family: var(--font-display), sans-serif;
   font-weight: 700;
   font-size: 1.5rem;
@@ -1144,15 +1244,30 @@
   color: #fff;
   display: inline-flex;
   align-items: center;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, transform 0.22s var(--ease);
 }
 
-.closing__go:hover {
+.closing__go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.24) 50%, transparent 78%);
+  transform: translateX(-125%);
+  transition: transform 0.6s var(--ease);
+  pointer-events: none;
+}
+
+.closing__go:hover:not(:disabled) {
   background: #3a6aee;
+  transform: translateY(-2px);
 }
 
-.closing__go:active {
-  transform: translateY(1px);
+.closing__go:hover:not(:disabled)::before {
+  transform: translateX(125%);
+}
+
+.closing__go:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
 }
 
 .closing__note {

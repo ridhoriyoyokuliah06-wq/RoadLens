@@ -3,6 +3,8 @@
    ========================================================================== */
 
 .pagehead {
+  position: relative;
+  overflow: hidden;
   margin-top: clamp(18px, 3vw, 28px);
   margin-bottom: clamp(24px, 3.6vw, 40px);
   padding: clamp(20px, 3vw, 32px) clamp(18px, 2.8vw, 32px);
@@ -10,6 +12,11 @@
   border-left: 6px solid var(--accent);
   display: grid;
   gap: 14px;
+}
+
+.pagehead > *:not(.aurora) {
+  position: relative;
+  z-index: 1;
 }
 
 .pagehead h1 {
@@ -83,18 +90,25 @@
   text-align: center;
   padding: 26px 16px;
   background: var(--paper);
+  border: 2px dashed transparent;
   cursor: pointer;
-  transition: background 0.18s;
+  transition:
+    background 0.2s,
+    border-color 0.24s var(--ease),
+    transform 0.24s var(--ease);
   position: relative;
 }
 
 .drop:hover,
 .drop[data-over="true"] {
   background: #f7f6f2;
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .drop[data-over="true"] {
   background: #d9e2f8;
+  transform: scale(1.015);
 }
 
 .drop input {
@@ -213,6 +227,11 @@
   font-size: 0.8125rem;
   color: var(--ink-soft);
   width: 100%;
+  transition: color 0.16s;
+}
+
+.toggle:hover {
+  color: var(--ink);
 }
 
 .toggle i {
@@ -221,7 +240,11 @@
   background: #b6b4ae;
   position: relative;
   flex: none;
-  transition: background 0.18s;
+  transition: background 0.2s var(--ease), transform 0.18s var(--ease);
+}
+
+.toggle:active i {
+  transform: scale(0.93);
 }
 
 .toggle i::after {
@@ -232,7 +255,7 @@
   width: 14px;
   height: 14px;
   background: #fff;
-  transition: transform 0.18s var(--ease);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .toggle[data-on="true"] i {
@@ -259,11 +282,20 @@
   font-family: var(--font-display), sans-serif;
   font-size: 0.8125rem;
   color: #494740;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    padding-left 0.22s var(--ease),
+    transform 0.16s var(--ease);
 }
 
 .filter:hover {
   background: #c9c8c3;
+  padding-left: 11px;
+}
+
+.filter:active {
+  transform: scale(0.985);
 }
 
 .filter[data-on="true"] {
@@ -275,6 +307,11 @@
   width: 9px;
   height: 9px;
   flex: none;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+.filter:hover i {
+  transform: scale(1.3);
 }
 
 .filter b {
@@ -460,6 +497,14 @@
   display: grid;
   gap: 3px;
   align-content: start;
+  overflow: hidden;
+  border-top: 3px solid transparent;
+  transition: background 0.2s, border-color 0.24s var(--ease);
+}
+
+.summary > div:hover {
+  background: #c9c8c3;
+  border-top-color: var(--accent);
 }
 
 .summary b {
@@ -507,13 +552,14 @@
 }
 
 .itable tbody tr {
-  transition: background 0.15s;
+  transition: background 0.18s, box-shadow 0.2s var(--ease);
 }
 
 .itable tbody tr:hover,
 .itable tbody tr:focus-visible,
 .itable tbody tr[data-on="true"] {
   background: #e7e6e2;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .itable tbody tr:focus-visible {
@@ -835,8 +881,15 @@
   .pagehead,
   .cmp,
   .skip-link,
-  .mnav {
+  .mnav,
+  .aurora {
     display: none !important;
+  }
+
+  [data-parallax],
+  [data-tilt] {
+    translate: none !important;
+    transform: none !important;
   }
 
   html,
@@ -1041,7 +1094,13 @@
   grid-template-columns: 72px minmax(0, 1.1fr) minmax(0, 1.5fr) auto auto;
   align-items: center;
   gap: 8px 16px;
-  padding: 8px 0;
+  padding: 8px 10px;
+  transition: background 0.18s, box-shadow 0.2s var(--ease);
+}
+
+.history__row:hover {
+  background: var(--paper);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .history__row img {
@@ -1049,6 +1108,11 @@
   height: 54px;
   object-fit: cover;
   background: #c8c7c2;
+  transition: transform 0.35s var(--ease);
+}
+
+.history__row:hover img {
+  transform: scale(1.06);
 }
 
 .history__name {
@@ -1262,12 +1326,19 @@
   gap: 18px;
   background: var(--paper);
   padding: 16px;
-  transition: transform 0.26s var(--ease), background 0.2s;
+  overflow: hidden;
+  border-left: 4px solid transparent;
+  transition: background 0.22s, border-color 0.24s var(--ease);
 }
 
 .rrow:hover {
-  transform: translateY(-2px);
   background: #f2f1ed;
+  border-left-color: var(--accent);
+}
+
+.rrow__media {
+  overflow: hidden;
+  background: var(--stage);
 }
 
 .rrow__media img {
@@ -1275,6 +1346,11 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--stage);
+  transition: transform 0.55s var(--ease);
+}
+
+.rrow:hover .rrow__media img {
+  transform: scale(1.06);
 }
 
 .rrow__nothumb {

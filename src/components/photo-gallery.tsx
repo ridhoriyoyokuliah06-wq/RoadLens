@@ -31,7 +31,7 @@ export function PhotoGallery({ locale, name }: { locale: Locale; name: GalleryNa
           const res = item.sample ? SAMPLE_RESULTS[item.sample] : null;
           return (
             <figure key={`${item.photo}-${i}`} data-reveal style={delay(60 + i * 70)}>
-              <div className="gallery__media">
+              <div className="gallery__media" data-tilt="6" data-tilt-tone="dark">
                 <img
                   src={p.src}
                   width={p.width}
@@ -39,6 +39,8 @@ export function PhotoGallery({ locale, name }: { locale: Locale; name: GalleryNa
                   alt={p.alt[locale]}
                   loading="lazy"
                   decoding="async"
+                  data-parallax={!item.sample ? "0.11" : undefined}
+                  data-parallax-max={!item.sample ? "22" : undefined}
                 />
                 {item.sample && res && (
                   <>
